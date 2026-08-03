@@ -99,51 +99,7 @@ export default function TopUtilityBar() {
           </Typography>
         </Box>
 
-        {/* Gold Vertical Divider */}
-        <Divider
-          orientation="vertical"
-          flexItem
-          sx={{
-            borderColor: '#C89B3C',
-            borderRightWidth: 1.5,
-            mx: { sm: 0.5, md: 1 },
-            height: 38,
-            alignSelf: 'center',
-            display: { xs: 'none', sm: 'block' },
-          }}
-        />
 
-        {/* Department Name */}
-        <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-          <Typography
-            variant="subtitle2"
-            sx={{
-              fontFamily: '"Inter", sans-serif',
-              fontWeight: 700,
-              fontSize: { sm: '0.68rem', md: '0.76rem' },
-              color: '#0F1E3D',
-              letterSpacing: '0.06em',
-              lineHeight: 1.25,
-              textTransform: 'uppercase',
-            }}
-          >
-            Department of
-          </Typography>
-          <Typography
-            variant="subtitle2"
-            sx={{
-              fontFamily: '"Inter", sans-serif',
-              fontWeight: 800,
-              fontSize: { sm: '0.75rem', md: '0.85rem' },
-              color: '#0F1E3D',
-              letterSpacing: '0.06em',
-              lineHeight: 1.25,
-              textTransform: 'uppercase',
-            }}
-          >
-            Obstetrics & Gynaecology
-          </Typography>
-        </Box>
       </Box>
 
       {/* Right — Phone + Email + Admin Login + Search */}

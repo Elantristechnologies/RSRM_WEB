@@ -129,16 +129,16 @@ export default function Hero() {
             sx={{
               fontFamily: '"Playfair Display", serif',
               fontWeight: 700,
-              fontSize: { xs: '2.2rem', sm: '2.5rem', md: '2.8rem', lg: '3.2rem' },
-              color: '#fff',
-              lineHeight: 1.18,
+              fontSize: { xs: '2rem', sm: '2.4rem', md: '2.7rem', lg: '3.1rem' },
+              color: '#C89B3C',
+              lineHeight: 1.2,
               mb: 2.5,
               whiteSpace: { xs: 'normal', sm: 'pre-line' },
             }}
           >
-            Department of
+            Govt RSRM Lying In Hospital,
             <br />
-            Obstetrics & Gynaecology
+            Royapuram, Chennai
           </Typography>
 
           {/* Gold Divider */}
@@ -151,19 +151,6 @@ export default function Hero() {
               mb: 2.5,
             }}
           />
-
-          {/* Hospital Name */}
-          <Typography
-            sx={{
-              fontFamily: '"Playfair Display", serif',
-              fontWeight: 600,
-              fontSize: { xs: '1.25rem', md: '1.35rem' },
-              color: '#C89B3C',
-              mb: 2,
-            }}
-          >
-            Govt RSRM Lying In Hospital, Royapuram, Chennai - 13
-          </Typography>
 
           {/* Description */}
           <Typography
