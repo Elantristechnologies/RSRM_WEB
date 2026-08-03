@@ -40,7 +40,7 @@ export default function Hero() {
         <Box
           component="img"
           src="/images/hero-building.png"
-          alt="Stanley Medical College Heritage Building"
+          alt="Govt RSRM Lying In Hospital Building"
           sx={{
             width: '100%',
             height: '100%',
@@ -77,7 +77,7 @@ export default function Hero() {
         <Box
           component="img"
           src="/images/hero-building.png"
-          alt="Stanley Medical College"
+          alt="Govt RSRM Lying In Hospital"
           sx={{
             width: '100%',
             height: '100%',
@@ -152,7 +152,7 @@ export default function Hero() {
             }}
           />
 
-          {/* College Name */}
+          {/* Hospital Name */}
           <Typography
             sx={{
               fontFamily: '"Playfair Display", serif',
@@ -162,7 +162,7 @@ export default function Hero() {
               mb: 2,
             }}
           >
-            Stanley Medical College, Chennai
+            Govt RSRM Lying In Hospital, Royapuram, Chennai - 13
           </Typography>
 
           {/* Description */}

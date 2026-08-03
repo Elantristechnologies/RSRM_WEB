@@ -87,11 +87,11 @@ export default function Footer() {
                       lineHeight: 1.8,
                     }}
                   >
-                    Stanley Medical College,
+                    Govt RSRM Lying In Hospital,
                     <br />
-                    Old Jail Road, Broadway,
+                    Royapuram,
                     <br />
-                    Chennai – 600 001,
+                    Chennai – 600 013,
                     <br />
                     Tamil Nadu, India.
                   </Typography>
@@ -137,7 +137,7 @@ export default function Footer() {
                       lineHeight: 1.8,
                     }}
                   >
-                    og@stanleymedicalcollege.edu.in
+                    og@rsrmhospital.edu.in
                   </Typography>
                 </Box>
               </Stack>
@@ -256,8 +256,8 @@ export default function Footer() {
                 textAlign: { xs: 'center', md: 'left' },
               }}
             >
-              © 2026 Department of Obstetrics & Gynaecology, Stanley Medical
-              College. All Rights Reserved.
+              © 2026 Department of Obstetrics & Gynaecology, Govt RSRM
+              Lying In Hospital. All Rights Reserved.
             </Typography>
             <Stack
               direction="row"

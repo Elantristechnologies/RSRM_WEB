@@ -26,7 +26,7 @@ const events = [
     month: 'JUL',
     year: '2026',
     title: 'CME on Recent Advances in Gynaecological Endoscopy',
-    venue: 'Auditorium, Stanley Medical College',
+    venue: 'Auditorium, Govt RSRM Lying In Hospital',
   },
   {
     day: '10',
@@ -40,7 +40,7 @@ const events = [
     month: 'AUG',
     year: '2026',
     title: 'World Breastfeeding Week Program',
-    venue: 'Stanley Medical College Campus',
+    venue: 'Govt RSRM Lying In Hospital Campus',
   },
 ];
 

@@ -40,20 +40,20 @@ export default function TopUtilityBar() {
           gap: { xs: 1.5, md: 2.2 },
         }}
       >
-        {/* Crest Logo */}
+        {/* RSRM Hospital Logo */}
         <Box
           component="img"
-          src="/images/stanley-crest.svg"
-          alt="Stanley Medical College Crest"
+          src="/images/RSRM Hospital Logo.png"
+          alt="Govt RSRM Lying In Hospital Logo"
           sx={{
-            width: { xs: 38, md: 46 },
+            width: { xs: 44, md: 54 },
             height: { xs: 44, md: 54 },
             objectFit: 'contain',
             flexShrink: 0,
           }}
         />
 
-        {/* College Name */}
+        {/* Hospital Name */}
         <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
           <Typography
             variant="subtitle2"
@@ -67,7 +67,7 @@ export default function TopUtilityBar() {
               textTransform: 'uppercase',
             }}
           >
-            Stanley
+            Govt RSRM
           </Typography>
           <Typography
             variant="subtitle2"
@@ -81,7 +81,7 @@ export default function TopUtilityBar() {
               textTransform: 'uppercase',
             }}
           >
-            Medical College
+            Lying In Hospital
           </Typography>
           <Typography
             variant="caption"
@@ -95,7 +95,7 @@ export default function TopUtilityBar() {
               display: 'block',
             }}
           >
-            Chennai
+            Royapuram, Chennai - 13
           </Typography>
         </Box>
 
@@ -194,7 +194,7 @@ export default function TopUtilityBar() {
               fontFamily: '"Inter", sans-serif',
             }}
           >
-            og@stanleymedicalcollege.edu.in
+            og@rsrmhospital.edu.in
           </Typography>
         </Box>
 
