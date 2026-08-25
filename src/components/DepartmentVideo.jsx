@@ -12,18 +12,37 @@ const DepartmentVideo = ({ videoId = 'tZeR1AGk_Uk' }) => {
     <Box
       id="overview-video"
       sx={{
-        py: { xs: 6, md: 9 }, // Top & bottom vertical padding
+        py: { xs: 5, md: 8 }, // Top & bottom vertical padding
+        px: { xs: 1.5, sm: 2.5, md: 4, lg: 5 }, // Horizontal padding reduced for max width
         backgroundColor: '#FAF8FC', // Soft lavender background color
         borderBottom: '1px solid rgba(61, 24, 86, 0.06)', // Bottom divider line
+        position: 'relative',
+        overflow: 'hidden',
       }}
     >
-      <Container maxWidth="lg">
+      {/* Background Ring Accent */}
+      <Box
+        sx={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: { xs: 350, sm: 600, md: 900, lg: 1200 },
+          height: { xs: 350, sm: 600, md: 900, lg: 1200 },
+          borderRadius: '50%',
+          border: '1px dashed rgba(61, 24, 86, 0.08)',
+          pointerEvents: 'none',
+        }}
+      />
+
+      <Container maxWidth={false} disableGutters sx={{ width: '100%', position: 'relative', zIndex: 2 }}>
         <Box
           sx={{
             display: 'flex', // Flexbox container
             flexDirection: 'column', // Top to bottom alignment
             alignItems: 'center', // Center items horizontally
             textAlign: 'center', // Center align text
+            width: '100%',
           }}
         >
           {/* SECTION OVERLINE TAG - Small Pink Subtitle */}
@@ -33,7 +52,7 @@ const DepartmentVideo = ({ videoId = 'tZeR1AGk_Uk' }) => {
               color: '#ED018F', // Bright Pink Text Color
               fontWeight: 800, // Extra Bold weight
               letterSpacing: '0.18em', // Wide letter spacing
-              fontSize: { xs: '0.8rem', sm: '0.9rem' }, // Font size across devices
+              fontSize: { xs: '0.8rem', sm: '0.9rem', md: '1rem' }, // Font size across devices
               display: 'block', // Display block
               mb: 1, // Bottom margin gap
             }}
@@ -47,10 +66,10 @@ const DepartmentVideo = ({ videoId = 'tZeR1AGk_Uk' }) => {
             sx={{
               fontFamily: '"Times New Roman", Times, serif', // Serif font style
               fontWeight: 800, // Bold weight
-              fontSize: { xs: '1.6rem', sm: '2rem', md: '2.4rem' }, // Responsive font size
+              fontSize: { xs: '1.6rem', sm: '2.2rem', md: '2.8rem' }, // Responsive font size
               color: '#1F2A44', // Dark Navy Blue Color
-              mb: 3, // Bottom margin to video box
-              maxWidth: 750, // Max text width
+              mb: 4, // Bottom margin to video box
+              maxWidth: 900, // Max text width
             }}
           >
             Govt RSRM Lying-in Hospital Overview
@@ -60,14 +79,19 @@ const DepartmentVideo = ({ videoId = 'tZeR1AGk_Uk' }) => {
           <Box
             sx={{
               width: '100%', // Full width inside max bounds
-              maxWidth: 960, // Max video width 960px
-              aspectRatio: '16 / 9', // Standard 16:9 Video Ratio (Stretch aagadha)
-              borderRadius: { xs: '16px', md: '24px' }, // Curved corners for video box
-              overflow: 'hidden', // Video corners sharp borders ah cut panna
-              boxShadow: '0 25px 60px rgba(61, 24, 86, 0.16)', // Deep purple video box shadow
-              border: '1px solid rgba(237, 1, 143, 0.2)', // Soft pink outline border
+              maxWidth: '100%', // 100% full width screen coverage
+              aspectRatio: '16 / 9', // Standard 16:9 Video Ratio
+              borderRadius: { xs: '16px', md: '28px' }, // Curved corners for video box
+              overflow: 'hidden', // Video corners sharp borders cut
+              boxShadow: '0 30px 70px rgba(61, 24, 86, 0.22)', // Deep purple video box shadow
+              border: '2px solid rgba(237, 1, 143, 0.3)', // Soft pink outline border
               backgroundColor: '#000000', // Black background before video loads
               position: 'relative', // Relative position
+              transition: 'all 0.4s ease',
+              '&:hover': {
+                boxShadow: '0 35px 80px rgba(61, 24, 86, 0.3)',
+                borderColor: '#ED018F',
+              },
             }}
           >
             <iframe

@@ -156,8 +156,8 @@ const LogoVideoSection = ({ videoId = 'tZeR1AGk_Uk' }) => {
           width: { xs: '100%', md: '50%' },
           height: '100%',
           minHeight: { xs: 'auto', md: 'calc(100vh - 80px)' },
-          py: { xs: 4, sm: 5, md: 3 },
-          px: { xs: 3, sm: 5, md: 6, lg: 8 },
+          py: { xs: 4, sm: 5, md: 0 },
+          px: { xs: 1.5, sm: 2, md: 2.5, lg: 3 },
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center', // Content centered vertically for equal top & bottom space
@@ -177,15 +177,15 @@ const LogoVideoSection = ({ videoId = 'tZeR1AGk_Uk' }) => {
             top: '50%',
             left: '50%',
             transform: 'translate(-50%, -50%)',
-            width: { xs: 280, sm: 440, md: 500, lg: 560 },
-            height: { xs: 280, sm: 440, md: 500, lg: 560 },
+            width: { xs: 280, sm: 440, md: 550, lg: 550 },
+            height: { xs: 280, sm: 440, md: 550, lg: 550 },
             borderRadius: '50%',
             border: '1px dashed rgba(61, 24, 86, 0.08)',
             pointerEvents: 'none',
           }}
         />
 
-        <Box sx={{ position: 'relative', zIndex: 2, maxWidth: 480, width: '100%' }}>
+        <Box sx={{ position: 'relative', zIndex: 2, maxWidth: '100%', width: '100%', px: { xs: 1, sm: 2 } }}>
           {/* OVERLINE TAG */}
           <Typography
             variant="overline"
@@ -198,7 +198,7 @@ const LogoVideoSection = ({ videoId = 'tZeR1AGk_Uk' }) => {
               mb: 1,
             }}
           >
-            DEPARTMENT OVERVIEW VIDEO
+            Explore Our Facilities
           </Typography>
 
           {/* VIDEO HEADING */}
@@ -212,7 +212,7 @@ const LogoVideoSection = ({ videoId = 'tZeR1AGk_Uk' }) => {
               mb: 2,
             }}
           >
-            Govt RSRM Lying-in Hospital Overview
+
           </Typography>
 
           {/* YOUTUBE IFRAME PLAYER */}
@@ -220,16 +220,16 @@ const LogoVideoSection = ({ videoId = 'tZeR1AGk_Uk' }) => {
             sx={{
               width: '100%',
               aspectRatio: '16 / 9',
-              borderRadius: { xs: '16px', md: '20px' },
+              borderRadius: { xs: '0px', md: '0px' },
               overflow: 'hidden',
-              boxShadow: '0 15px 35px rgba(61, 24, 86, 0.16)',
-              border: '2px solid rgba(237, 1, 143, 0.25)',
+              boxShadow: '0 20px 50px rgba(61, 24, 86, 0.2)',
+              border: '0px solid rgba(237, 1, 143, 0.3)',
               backgroundColor: '#000000',
               position: 'relative',
               transition: 'all 0.4s ease',
               '&:hover': {
-                boxShadow: '0 20px 45px rgba(61, 24, 86, 0.22)',
-                borderColor: 'rgba(237, 1, 143, 0.4)',
+                boxShadow: '0 25px 60px rgba(61, 24, 86, 0.28)',
+                borderColor: '#ED018F',
               },
             }}
           >
