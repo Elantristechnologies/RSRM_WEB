@@ -1,5 +1,5 @@
 {
-  "name": "stanley_medical_college_3",
+  "name": "stanley_medical_college_2",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -14,8 +14,16 @@
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^9.2.0",
     "@mui/material": "^9.2.0",
+    "axios": "^1.19.0",
+    "i": "^0.3.7",
+    "npm": "^11.19.0",
+    "or": "^0.2.0",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.2",
+    "react-slick": "^0.31.0",
+    "route": "^0.2.5",
+    "slick-carousel": "^1.8.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

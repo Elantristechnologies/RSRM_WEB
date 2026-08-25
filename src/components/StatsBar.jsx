@@ -1,139 +1,249 @@
-import { useState, useEffect } from 'react';
-import { Box, Container, Grid, Typography, Stack } from '@mui/material';
-import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
-import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
-import Groups2OutlinedIcon from '@mui/icons-material/Groups2Outlined';
-import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
-import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined';
-import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
+import React, { useState, useEffect, useRef } from 'react';
+import { Box, Container, Typography } from '@mui/material';
+import HotelIcon from '@mui/icons-material/Hotel';
+import GroupsIcon from '@mui/icons-material/Groups';
+import SchoolIcon from '@mui/icons-material/School';
+import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
+import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 
-const stats = [
-  { icon: PeopleAltOutlinedIcon, target: 32, label: 'Faculty Members' },
-  { icon: SchoolOutlinedIcon, target: 45, label: 'PG Students' },
-  { icon: Groups2OutlinedIcon, target: 120, label: 'UG Students' },
-  { icon: MenuBookOutlinedIcon, target: 250, label: 'Publications' },
-  { icon: ScienceOutlinedIcon, target: 18, label: 'Research Projects' },
-  { icon: EmojiEventsOutlinedIcon, target: 60, label: 'Years of Excellence' },
-];
-
-function AnimatedCounter({ target, duration = 2000 }) {
+// Smooth Animated Counter triggered when the container is scrolled into view
+const AnimatedCounter = ({ target, suffix = '+', isParentVisible = false }) => {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    let startTimestamp = null;
+    if (!isParentVisible) return;
+
+    const end = Number(target) || 0;
+    if (end === 0) return;
+
+    const duration = 1800; // 1.8 seconds smooth animation
+    const startTime = performance.now();
     let animationFrameId;
 
-    const step = (timestamp) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      // Ease out quad formula for smooth decelerating count
-      const easeOutProgress = 1 - (1 - progress) * (1 - progress);
-      setCount(Math.floor(easeOutProgress * target));
+    const updateCount = (currentTime) => {
+      const elapsedTime = currentTime - startTime;
+      const progress = Math.min(elapsedTime / duration, 1);
+      // Smooth ease-out cubic curve
+      const easeProgress = 1 - Math.pow(1 - progress, 3);
+      const currentVal = Math.round(end * easeProgress);
+
+      setCount(currentVal);
 
       if (progress < 1) {
-        animationFrameId = window.requestAnimationFrame(step);
+        animationFrameId = requestAnimationFrame(updateCount);
       }
     };
 
-    animationFrameId = window.requestAnimationFrame(step);
+    animationFrameId = requestAnimationFrame(updateCount);
 
     return () => {
       if (animationFrameId) {
-        window.cancelAnimationFrame(animationFrameId);
+        cancelAnimationFrame(animationFrameId);
       }
     };
-  }, [target, duration]);
+  }, [isParentVisible, target]);
 
-  return <>{count}+</>;
-}
-
-export default function StatsBar() {
   return (
-    <Box sx={{ py: { xs: 5, md: 8 }, bgcolor: '#F5F6F8' }}>
-      <Container maxWidth={false} sx={{ px: { xs: 2.5, sm: 4, md: 6, lg: 8 } }}>
+    <>
+      {count}
+      {suffix}
+    </>
+  );
+};
+
+// =================================================================================
+// HOSPITAL STATISTICS METRICS ARRAY (src/components/StatsBar.jsx):
+// Edit numbers (target), symbols (suffix), and metric titles (label) below
+// to update the counter statistics displayed at the bottom of the hero banner.
+// =================================================================================
+const statData = [
+  {
+    target: 120,
+    suffix: '+',
+    label: 'Beds Strength',
+    icon: <HotelIcon sx={{ fontSize: { xs: 20, sm: 24 } }} />,
+    bg: '#FDE8F3',
+    color: '#C0298F',
+  },
+  {
+    target: 350,
+    suffix: '+',
+    label: 'Daily Census',
+    icon: <GroupsIcon sx={{ fontSize: { xs: 20, sm: 24 } }} />,
+    bg: '#F0E5F7',
+    color: '#3D1856',
+  },
+  {
+    target: 20,
+    suffix: '',
+    label: 'PG Seats',
+    icon: <SchoolIcon sx={{ fontSize: { xs: 20, sm: 24 } }} />,
+    bg: '#E3F2FD',
+    color: '#1976D2',
+  },
+  {
+    target: 35,
+    suffix: '+',
+    label: 'Faculty Members',
+    icon: <PeopleAltIcon sx={{ fontSize: { xs: 20, sm: 24 } }} />,
+    bg: '#E0F2F1',
+    color: '#00897B',
+  },
+  {
+    target: 250,
+    suffix: '+',
+    label: 'Publications',
+    icon: <MenuBookIcon sx={{ fontSize: { xs: 20, sm: 24 } }} />,
+    bg: '#FFF3E0',
+    color: '#E65100',
+  },
+  {
+    target: 60,
+    suffix: '+',
+    label: 'Years of Excellence',
+    icon: <MilitaryTechIcon sx={{ fontSize: { xs: 20, sm: 24 } }} />,
+    bg: '#FFEBEE',
+    color: '#D32F2F',
+  },
+];
+
+const StatsBar = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const barRef = useRef(null);
+
+  // Scroll-triggered observer on the StatsBar container
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect(); // Fire animation once when scrolled into view
+        }
+      },
+      { threshold: 0.15 } // Trigger when 15% visible in viewport
+    );
+
+    if (barRef.current) {
+      observer.observe(barRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <Container maxWidth={false} disableGutters sx={{ px: { xs: 2.5, sm: 4, md: 6, lg: 7 }, position: 'relative', zIndex: 10, width: '100%' }}>
+      {/* Outer Floating White Shadowed Card */}
+      <Box
+        ref={barRef}
+        sx={{
+          backgroundColor: '#FFFFFF', // Clean White background
+          borderRadius: { xs: 4, md: 6 }, // Rounded card corners
+          boxShadow: '0 16px 40px rgba(61, 24, 86, 0.08)', // Floating card shadow
+          px: { xs: 2, sm: 3, md: 4 }, // Horizontal padding inside card
+          py: { xs: 2, md: 2.5 }, // Vertical padding inside card
+          border: '1px solid rgba(61, 24, 86, 0.06)', // Faint border line
+          mt: 0,
+          mb: { xs: 1, md: 2 }, // Bottom margin
+          width: '100%',
+        }}
+      >
+        {/* CSS Grid: Exactly 2 columns on Mobile (xs: repeat(2, 1fr)), 3 on Tablet, 6 on Desktop */}
         <Box
           sx={{
-            bgcolor: 'primary.main',
-            borderRadius: 4,
-            py: { xs: 4, md: 5.5 },
-            px: { xs: 3, md: 4 },
-            boxShadow: '0 12px 48px rgba(15,30,61,0.22)',
-            width: '100%',
+            display: 'grid', // Grid layout
+            gridTemplateColumns: {
+              xs: 'repeat(2, 1fr)', // Mobile la 2 columns (2 stats per row)
+              sm: 'repeat(3, 1fr)', // Tablet la 3 columns
+              md: 'repeat(6, 1fr)', // Desktop la 6 columns side-by-side
+            },
+            gap: { xs: 2, sm: 2, md: 0 }, // Gap between items
+            alignItems: 'center', // Center align grid items
+            justifyContent: 'center',
+            maxWidth: 1180,
+            mx: 'auto',
           }}
         >
-          <Grid container spacing={{ xs: 4, sm: 3, md: 0 }} justifyContent="center" alignItems="center">
-            {stats.map((stat, index) => {
-              const IconComp = stat.icon;
-              return (
-                <Grid size={{ xs: 6, sm: 4, md: 2 }} key={stat.label}>
-                  <Stack
-                    alignItems="center"
-                    justifyContent="center"
-                    spacing={1.2}
+          {statData.map((stat, index) => (
+            <Box
+              key={stat.label}
+              sx={{
+                borderRight: {
+                  xs: 'none',
+                  md: index < statData.length - 1 ? '1px solid rgba(61, 24, 86, 0.12)' : 'none', // Vertical divider line between stats (desktop)
+                },
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: { xs: 'flex-start', sm: 'center' },
+                px: { xs: 1, sm: 1.5, md: 2 }, // Horizontal padding around stat item
+                py: { xs: 1, md: 0.5 },
+                width: '100%',
+              }}
+            >
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: { xs: 1, sm: 1.5 }, // Gap between icon circle and number text
+                  width: '100%',
+                }}
+              >
+                {/* Icon Circle */}
+                <Box
+                  sx={{
+                    width: { xs: 38, sm: 44 }, // Icon circle width (38px mobile, 44px desktop)
+                    height: { xs: 38, sm: 44 }, // Icon circle height
+                    borderRadius: '50%', // Round circle shape
+                    backgroundColor: stat.bg, // Dynamic icon background color
+                    color: stat.color, // Dynamic icon color
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0, // Prevent icon from shrinking
+                  }}
+                >
+                  {stat.icon}
+                </Box>
+
+                {/* Text & Scroll-Triggered Animated Counter */}
+                <Box sx={{ minWidth: 0 }}>
+                  <Typography
+                    variant="h4"
                     sx={{
-                      position: 'relative',
-                      px: { md: 1 },
-                      textAlign: 'center',
+                      fontFamily: '"Times New Roman", Times, serif', // Serif counter number font
+                      fontWeight: 800, // Extra bold counter numbers
+                      fontSize: { xs: '1.15rem', sm: '1.35rem', md: '1.5rem' }, // Responsive number size
+                      color: '#1F2A44', // Dark Navy color
+                      lineHeight: 1.1,
                     }}
                   >
-                    {/* Gold Divider line between items on desktop */}
-                    {index > 0 && (
-                      <Box
-                        sx={{
-                          display: { xs: 'none', md: 'block' },
-                          position: 'absolute',
-                          left: 0,
-                          top: '15%',
-                          height: '70%',
-                          width: '1px',
-                          bgcolor: 'rgba(200,155,60,0.3)',
-                        }}
-                      />
-                    )}
-
-                    <IconComp
-                      sx={{
-                        fontSize: { xs: 32, md: 38 },
-                        color: '#C89B3C',
-                        mb: 0.5,
-                      }}
+                    <AnimatedCounter
+                      target={stat.target}
+                      suffix={stat.suffix}
+                      isParentVisible={isVisible}
                     />
-
-                    {/* Animated Number */}
-                    <Typography
-                      sx={{
-                        fontFamily: '"Inter", sans-serif',
-                        fontWeight: 800,
-                        fontSize: { xs: '1.6rem', sm: '1.8rem', md: '2.1rem' },
-                        color: '#fff',
-                        lineHeight: 1,
-                        letterSpacing: '-0.02em',
-                      }}
-                    >
-                      <AnimatedCounter target={stat.target} />
-                    </Typography>
-
-                    {/* Label */}
-                    <Typography
-                      sx={{
-                        fontFamily: '"Inter", sans-serif',
-                        fontWeight: 500,
-                        fontSize: { xs: '0.72rem', md: '0.82rem' },
-                        color: 'rgba(255,255,255,0.75)',
-                        textAlign: 'center',
-                        lineHeight: 1.3,
-                        px: 1,
-                      }}
-                    >
-                      {stat.label}
-                    </Typography>
-                  </Stack>
-                </Grid>
-              );
-            })}
-          </Grid>
+                  </Typography>
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      color: '#5C5A66', // Grey label text color
+                      fontSize: { xs: '0.625rem', sm: '0.725rem' }, // Label text size
+                      fontWeight: 500, // Medium font weight
+                      lineHeight: 1.2,
+                      display: 'block',
+                      whiteSpace: 'nowrap', // Prevent label line break
+                    }}
+                  >
+                    {stat.label}
+                  </Typography>
+                </Box>
+              </Box>
+            </Box>
+          ))}
         </Box>
-      </Container>
-    </Box>
+      </Box>
+    </Container>
   );
-}
+};
+
+export default StatsBar;

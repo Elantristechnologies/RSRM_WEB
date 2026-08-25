@@ -1,315 +1,151 @@
-import { Box, Grid, Typography, Stack } from '@mui/material';
-import NorthEastIcon from '@mui/icons-material/NorthEast';
-import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+// =================================================================================
+// NEWS & ANNOUNCEMENTS / GOVT SCHEMES SECTION (src/components/NewsAndEvents.jsx):
+// Displays government maternal healthcare schemes and announcements.
+// =================================================================================
+import React from 'react';
+import {
+  Box,
+  Container,
+  Typography,
+  Card,
+  CardContent,
+} from '@mui/material';
+import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 
-const news = [
+const govtSchemes = [
   {
-    image: '/images/news-workshop.png',
-    date: '15 JUL 2026',
-    title: 'Workshop on Minimal Access Surgery Conducted Successfully',
+    code: 'JSY',
+    fullTitle: 'JSY (Janani Suraksha Yojana)',
+    desc: 'Provides financial assistance to encourage institutional deliveries and reduce maternal and neonatal mortality.',
   },
   {
-    image: '/images/highlight-faculty.png',
-    date: '08 JUL 2026',
-    title: 'Guest Lecture on High Risk Pregnancy Management',
+    code: 'JSSK',
+    fullTitle: 'JSSK (Janani Shishu Suraksha Karyakram)',
+    desc: 'Free entitlements for pregnant women and sick newborns including drugs, diagnostics, diet, and emergency transport.',
   },
   {
-    image: '/images/news-research.png',
-    date: '01 JUL 2026',
-    title: 'Department Research Team Published in International Journal',
+    code: 'PMSMA',
+    fullTitle: 'PMSMA (Pradhan Mantri Surakshit Matritva Abhiyan)',
+    desc: 'Provides pregnant women free, quality antenatal check-ups and specialist care on the 9th of every month.',
+  },
+  {
+    code: 'MTM',
+    fullTitle: 'MTM (Makkalai Thedi Maruthuvam)',
+    desc: 'Doorstep healthcare scheme ensuring continuous maternal and healthcare coverage across communities.',
+  },
+  {
+    code: 'SUMAN',
+    fullTitle: 'SUMAN (Surakshit Matritva Aashwasan)',
+    desc: 'Assures zero-cost, dignified, respectful, and high-quality healthcare for mothers and newborns.',
+  },
+  {
+    code: 'LaQshya',
+    fullTitle: 'LaQshya (Labour Room Quality Improvement Initiative)',
+    desc: 'A program designed to upgrade public health care facilities to ensure pregnant women receive respectful and high-quality care during delivery and in the immediate postpartum period.',
   },
 ];
 
-const events = [
-  {
-    day: '25',
-    month: 'JUL',
-    year: '2026',
-    title: 'CME on Recent Advances in Gynaecological Endoscopy',
-    venue: 'Auditorium, Govt RSRM Lying In Hospital',
-  },
-  {
-    day: '10',
-    month: 'AUG',
-    year: '2026',
-    title: 'Hands-on Workshop on Fetal Monitoring',
-    venue: 'Skill Lab, Department of OBG',
-  },
-  {
-    day: '22',
-    month: 'AUG',
-    year: '2026',
-    title: 'World Breastfeeding Week Program',
-    venue: 'Govt RSRM Lying In Hospital Campus',
-  },
-];
-
-export default function NewsAndEvents() {
+const NewsAndEvents = () => {
   return (
-    <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: '#fff', width: '100%' }}>
-      <Box sx={{ width: '100%', px: { xs: 2.5, sm: 4, md: 5, lg: 6 }, boxSizing: 'border-box' }}>
-        <Grid container spacing={5}>
-          {/* Latest News */}
-          <Grid size={{ xs: 12, md: 7 }}>
-            <Stack
-              direction="row"
-              justifyContent="space-between"
-              alignItems="center"
-              sx={{ mb: 3.5 }}
-            >
-              <Typography
-                sx={{
-                  fontFamily: '"Inter", sans-serif',
-                  fontWeight: 800,
-                  fontSize: { xs: '0.88rem', md: '0.98rem' },
-                  color: 'primary.main',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                Latest News
-              </Typography>
-              <Typography
-                component="a"
-                href="#"
-                sx={{
-                  fontFamily: '"Inter", sans-serif',
-                  fontWeight: 700,
-                  fontSize: '0.82rem',
-                  color: 'secondary.main',
-                  '&:hover': { textDecoration: 'underline' },
-                }}
-              >
-                View All
-              </Typography>
-            </Stack>
+    <Box
+      id="news"
+      sx={{
+        py: { xs: 6, md: 9 },
+        backgroundColor: '#FAFAFC',
+      }}
+    >
+      <Container maxWidth={false} disableGutters sx={{ px: { xs: 2.5, sm: 4, md: 6, lg: 7 }, width: '100%' }}>
+        {/* Main Section Header Title */}
+        <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
+          <Typography
+            variant="h2"
+            sx={{
+              fontFamily: '"Playfair Display", Georgia, serif',
+              fontWeight: 800,
+              color: '#ED018F',
+              fontSize: { xs: '1.6rem', sm: '2.2rem', md: '2.5rem' },
+              lineHeight: 1.2,
+              mb: 1,
+              textTransform: 'uppercase',
+              letterSpacing: '0.03em',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 1.5,
+            }}
+          >
+            <AccountBalanceIcon sx={{ fontSize: { xs: '1.8rem', sm: '2.4rem' }, color: '#ED018F' }} />
+            GOVERNMENT SCHEME
+          </Typography>
+        </Box>
 
-            <Grid container spacing={3}>
-              {news.map((item) => (
-                <Grid size={{ xs: 12, sm: 4 }} key={item.title}>
-                  <Box
+        {/* 2-Column Grid with Vibrant Magenta (#C0298F) Accent styling for contrasting cards */}
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+            gap: { xs: 2, sm: 2.5, md: 3 },
+            width: '100%',
+          }}
+        >
+          {govtSchemes.map((scheme, index) => (
+            <Card
+              key={index}
+              elevation={0}
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                borderRadius: '18px',
+                backgroundColor: '#FFFFFF',
+                border: '1.5px solid rgba(192, 41, 143, 0.25)',
+                boxShadow: '0 6px 20px rgba(61, 24, 86, 0.04)',
+                p: { xs: 2, sm: 2.3 },
+                transition: 'all 0.3s ease',
+                '&:hover': {
+                  transform: 'translateY(-4px)',
+                  boxShadow: '0 12px 28px rgba(61, 24, 86, 0.1)',
+                  borderColor: '#C0298F',
+                },
+              }}
+            >
+              <CardContent sx={{ p: 0, '&:last-child': { pb: 0 }, display: 'flex', gap: 1.2, alignItems: 'flex-start' }}>
+                <Box component="span" sx={{ color: '#C0298F', fontSize: '1.3rem', lineHeight: 1.2, flexShrink: 0, mt: '1px' }}>•</Box>
+
+                <Box sx={{ flex: 1 }}>
+                  {/* Scheme Title in Black (#1F2A44) */}
+                  <Typography
+                    variant="h6"
                     sx={{
-                      cursor: 'pointer',
-                      '&:hover .news-image': {
-                        transform: 'scale(1.06)',
-                      },
+                      fontWeight: 800,
+                      fontFamily: '"Playfair Display", Georgia, serif',
+                      fontSize: { xs: '0.95rem', sm: '1.025rem' },
+                      color: '#1F2A44',
+                      mb: 0.6,
+                      lineHeight: 1.3,
                     }}
                   >
-                    {/* Image */}
-                    <Box
-                      sx={{
-                        borderRadius: 3,
-                        overflow: 'hidden',
-                        mb: 1.8,
-                        height: { xs: 200, sm: 200, md: 220 },
-                        boxShadow: '0 4px 16px rgba(15,30,61,0.08)',
-                      }}
-                    >
-                      <Box
-                        className="news-image"
-                        component="img"
-                        src={item.image}
-                        alt={item.title}
-                        sx={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          transition: 'transform 0.4s ease',
-                        }}
-                      />
-                    </Box>
+                    {scheme.fullTitle}
+                  </Typography>
 
-                    {/* Date */}
-                    <Typography
-                      sx={{
-                        fontFamily: '"Inter", sans-serif',
-                        fontWeight: 700,
-                        fontSize: '0.72rem',
-                        color: '#C89B3C',
-                        letterSpacing: '0.06em',
-                        mb: 0.6,
-                      }}
-                    >
-                      {item.date}
-                    </Typography>
-
-                    {/* Title */}
-                    <Typography
-                      sx={{
-                        fontFamily: '"Inter", sans-serif',
-                        fontWeight: 700,
-                        fontSize: { xs: '0.88rem', md: '0.94rem' },
-                        color: 'primary.main',
-                        lineHeight: 1.4,
-                        mb: 1,
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                      }}
-                    >
-                      {item.title}
-                    </Typography>
-
-                    {/* Arrow */}
-                    <NorthEastIcon
-                      sx={{
-                        fontSize: 18,
-                        color: 'primary.main',
-                        opacity: 0.5,
-                      }}
-                    />
-                  </Box>
-                </Grid>
-              ))}
-            </Grid>
-          </Grid>
-
-          {/* Upcoming Events */}
-          <Grid size={{ xs: 12, md: 5 }}>
-            <Stack
-              direction="row"
-              justifyContent="space-between"
-              alignItems="center"
-              sx={{ mb: 3.5 }}
-            >
-              <Typography
-                sx={{
-                  fontFamily: '"Inter", sans-serif',
-                  fontWeight: 800,
-                  fontSize: { xs: '0.88rem', md: '0.98rem' },
-                  color: 'primary.main',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                Upcoming Events
-              </Typography>
-              <Typography
-                component="a"
-                href="#"
-                sx={{
-                  fontFamily: '"Inter", sans-serif',
-                  fontWeight: 700,
-                  fontSize: '0.82rem',
-                  color: 'secondary.main',
-                  '&:hover': { textDecoration: 'underline' },
-                }}
-              >
-                View All
-              </Typography>
-            </Stack>
-
-            <Stack spacing={2.5}>
-              {events.map((event) => (
-                <Box
-                  key={event.title}
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 2.5,
-                    p: 2.5,
-                    borderRadius: 3,
-                    border: '1px solid #E8E9EC',
-                    bgcolor: '#FAFBFD',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease',
-                    boxShadow: '0 2px 10px rgba(15,30,61,0.03)',
-                    '&:hover': {
-                      borderColor: '#C89B3C',
-                      bgcolor: '#fff',
-                      boxShadow: '0 6px 20px rgba(200,155,60,0.12)',
-                      transform: 'translateY(-2px)',
-                    },
-                  }}
-                >
-                  {/* Date Badge */}
-                  <Box
+                  {/* Scheme Description (Indented under Title) */}
+                  <Typography
+                    variant="body2"
                     sx={{
-                      minWidth: 68,
-                      bgcolor: 'primary.main',
-                      borderRadius: 2,
-                      p: 1.2,
-                      textAlign: 'center',
-                      flexShrink: 0,
+                      fontSize: { xs: '0.8rem', sm: '0.85rem' },
+                      color: '#4A4856',
+                      lineHeight: 1.5,
                     }}
                   >
-                    <Typography
-                      sx={{
-                        fontFamily: '"Inter", sans-serif',
-                        fontWeight: 800,
-                        fontSize: '1.4rem',
-                        color: '#fff',
-                        lineHeight: 1,
-                      }}
-                    >
-                      {event.day}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontFamily: '"Inter", sans-serif',
-                        fontWeight: 700,
-                        fontSize: '0.65rem',
-                        color: '#C89B3C',
-                        letterSpacing: '0.08em',
-                        lineHeight: 1.6,
-                      }}
-                    >
-                      {event.month}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontFamily: '"Inter", sans-serif',
-                        fontWeight: 500,
-                        fontSize: '0.62rem',
-                        color: 'rgba(255,255,255,0.65)',
-                        lineHeight: 1,
-                      }}
-                    >
-                      {event.year}
-                    </Typography>
-                  </Box>
-
-                  {/* Event Info */}
-                  <Box sx={{ flex: 1, minWidth: 0 }}>
-                    <Typography
-                      sx={{
-                        fontFamily: '"Inter", sans-serif',
-                        fontWeight: 700,
-                        fontSize: { xs: '0.88rem', md: '0.94rem' },
-                        color: 'primary.main',
-                        lineHeight: 1.35,
-                        mb: 0.5,
-                      }}
-                    >
-                      {event.title}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontFamily: '"Inter", sans-serif',
-                        fontSize: '0.78rem',
-                        color: 'text.secondary',
-                      }}
-                    >
-                      {event.venue}
-                    </Typography>
-                  </Box>
-
-                  {/* Calendar Icon */}
-                  <CalendarMonthOutlinedIcon
-                    sx={{
-                      fontSize: 22,
-                      color: 'primary.main',
-                      opacity: 0.35,
-                      flexShrink: 0,
-                    }}
-                  />
+                    {scheme.desc}
+                  </Typography>
                 </Box>
-              ))}
-            </Stack>
-          </Grid>
-        </Grid>
-      </Box>
+              </CardContent>
+            </Card>
+          ))}
+        </Box>
+      </Container>
     </Box>
   );
-}
+};
+
+export default NewsAndEvents;

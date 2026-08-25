@@ -1,30 +1,18 @@
-import { ThemeProvider } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline';
-import Box from '@mui/material/Box';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import { ThemeProvider, CssBaseline } from '@mui/material';
 import theme from './theme';
-import TopUtilityBar from './components/TopUtilityBar';
-import MainNavbar from './components/MainNavbar';
-import Hero from './components/Hero';
-import AboutAndHOD from './components/AboutAndHOD';
-import StatsBar from './components/StatsBar';
-import NewsAndEvents from './components/NewsAndEvents';
-import HighlightGrid from './components/HighlightGrid';
-import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import ResearchPage from './pages/ResearchPage';
 
 function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Box sx={{ overflowX: 'hidden' }}>
-        <TopUtilityBar />
-        <MainNavbar />
-        <Hero />
-        <AboutAndHOD />
-        <StatsBar />
-        <NewsAndEvents />
-        <HighlightGrid />
-        <Footer />
-      </Box>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/research" element={<ResearchPage />} />
+      </Routes>
     </ThemeProvider>
   );
 }

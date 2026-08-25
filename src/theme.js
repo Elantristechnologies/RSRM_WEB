@@ -3,94 +3,98 @@ import { createTheme } from '@mui/material/styles';
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#0F1E3D',
-      light: '#13224A',
-      dark: '#0A1529',
+      main: '#3D1856',
+      dark: '#2A0F3D',
+      light: '#5E2880',
+      contrastText: '#FFFFFF',
     },
     secondary: {
-      main: '#C89B3C',
-      light: '#D4A64A',
-      dark: '#B08830',
+      main: '#C0298F',
+      dark: '#991B70',
+      light: '#D44DAA',
+      contrastText: '#FFFFFF',
     },
     background: {
       default: '#FFFFFF',
       paper: '#FFFFFF',
-      light: '#F5F6F8',
+      alt: '#F7F5FA',
+      dark: '#2A0F3D',
+      footer: '#1A0A26',
     },
     text: {
-      primary: '#0F1E3D',
-      secondary: '#5C6470',
+      primary: '#1F2A44',
+      secondary: '#5C5A66',
+      muted: '#8E8C99',
     },
   },
   typography: {
-    fontFamily: '"Inter", "Poppins", sans-serif',
+    fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
     h1: {
-      fontFamily: '"Playfair Display", serif',
+      fontFamily: '"Playfair Display", Georgia, serif',
       fontWeight: 700,
-      color: '#0F1E3D',
+      color: '#1F2A44',
     },
     h2: {
-      fontFamily: '"Playfair Display", serif',
+      fontFamily: '"Playfair Display", Georgia, serif',
       fontWeight: 700,
-      color: '#0F1E3D',
+      color: '#1F2A44',
     },
     h3: {
-      fontFamily: '"Playfair Display", serif',
+      fontFamily: '"Playfair Display", Georgia, serif',
       fontWeight: 600,
-      color: '#0F1E3D',
+      color: '#1F2A44',
     },
     h4: {
-      fontFamily: '"Playfair Display", serif',
+      fontFamily: '"Playfair Display", Georgia, serif',
       fontWeight: 600,
-      color: '#0F1E3D',
+      color: '#1F2A44',
     },
     h5: {
-      fontFamily: '"Playfair Display", serif',
+      fontFamily: '"Playfair Display", Georgia, serif',
       fontWeight: 600,
-      color: '#0F1E3D',
+      color: '#1F2A44',
     },
     h6: {
-      fontFamily: '"Playfair Display", serif',
+      fontFamily: '"Playfair Display", Georgia, serif',
       fontWeight: 600,
-      color: '#0F1E3D',
+      color: '#1F2A44',
     },
-    body1: {
+    subtitle1: {
       fontFamily: '"Inter", sans-serif',
-      color: '#5C6470',
-    },
-    body2: {
-      fontFamily: '"Inter", sans-serif',
-      color: '#5C6470',
+      fontWeight: 500,
     },
     button: {
       fontFamily: '"Inter", sans-serif',
       fontWeight: 600,
       textTransform: 'uppercase',
-      letterSpacing: '0.08em',
+      letterSpacing: '0.05em',
     },
   },
   shape: {
-    borderRadius: 8,
+    borderRadius: 12,
   },
   components: {
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: 30,
-          padding: '10px 28px',
-          fontSize: '0.8rem',
-          letterSpacing: '0.1em',
-          minHeight: 44,
+          borderRadius: 50,
+          padding: '10px 24px',
+          fontWeight: 600,
+          textTransform: 'uppercase',
+          letterSpacing: '0.06em',
+          fontSize: '0.8125rem',
+          boxShadow: 'none',
+          '&:hover': {
+            boxShadow: '0 4px 14px rgba(61, 24, 86, 0.2)',
+          },
         },
       },
     },
-    MuiCssBaseline: {
+    MuiCard: {
       styleOverrides: {
-        html: {
-          scrollBehavior: 'smooth',
-        },
-        body: {
-          overflowX: 'hidden',
+        root: {
+          borderRadius: 16,
+          boxShadow: '0 10px 30px rgba(61, 24, 86, 0.05)',
         },
       },
     },
