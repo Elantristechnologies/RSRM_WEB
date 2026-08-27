@@ -24,7 +24,6 @@ import EvolutionTimeline from '../components/EvolutionTimeline';
 import ClinicalServices from '../components/ClinicalServices';
 import FacultyCarousel from '../components/FacultyCarousel';
 import AcademicsResearchBanner from '../components/AcademicsResearchBanner';
-import GalleryContact from '../components/GalleryContact';
 import Footer from '../components/Footer';
 
 const HomePage = () => {
@@ -54,10 +53,7 @@ const HomePage = () => {
       {/* SECTION 9: Academic Programmes & Research Overview */}
       <AcademicsResearchBanner />
 
-      {/* SECTION 10: Photo Gallery Grid & Contact Details */}
-      <GalleryContact />
-
-      {/* SECTION 11: Website Footer */}
+      {/* SECTION 10: Website Footer (Includes Contact Details & Copyright) */}
       <Footer />
     </Box>
   );
