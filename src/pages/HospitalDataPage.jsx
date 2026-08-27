@@ -479,8 +479,8 @@ const HospitalDataPage = () => {
           </Container>
         </Box>
 
-        {/* Dashboard Content Container */}
-        <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 }, px: { xs: 2, sm: 3, md: 4 } }}>
+        {/* Dashboard Content Container - Full Width */}
+        <Container maxWidth={false} disableGutters sx={{ py: { xs: 3, md: 5 }, px: { xs: 2.5, sm: 4, md: 6, lg: 7 }, width: '100%' }}>
           
           {/* Top Control Toolbar (Year Selector & Print/Export) */}
           <Box
