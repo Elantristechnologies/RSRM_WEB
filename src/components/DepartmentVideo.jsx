@@ -13,7 +13,7 @@ const DepartmentVideo = ({ videoId = 'tZeR1AGk_Uk' }) => {
       id="overview-video"
       sx={{
         py: { xs: 5, md: 8 }, // Top & bottom vertical padding
-        px: { xs: 1.5, sm: 2.5, md: 4, lg: 5 }, // Horizontal padding reduced for max width
+        px: 0, // Zero horizontal padding so video starts from starting line
         backgroundColor: '#FAF8FC', // Soft lavender background color
         borderBottom: '1px solid rgba(61, 24, 86, 0.06)', // Bottom divider line
         position: 'relative',

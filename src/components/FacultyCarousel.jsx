@@ -299,7 +299,8 @@ const FacultyCarousel = () => {
     <Box
       id="faculty"
       sx={{
-        py: { xs: 8, md: 12 },
+        pt: { xs: 2, md: 3 },
+        pb: { xs: 6, md: 9 },
         backgroundColor: '#FFFFFF',
         overflow: 'hidden',
       }}
@@ -564,7 +565,7 @@ const FacultyCarousel = () => {
                   alignItems: { xs: 'center', sm: 'flex-start' },
                   mt: { xs: 1, sm: 1.5 },
                   px: { xs: 2, sm: 3, md: 3.5 },
-                  pt: { xs: 1.5, sm: 2 }, 
+                  pt: { xs: 1.5, sm: 2 },
                   mb: 2.5,
                   pb: 2.5,
                   borderBottom: '1px solid #E2E8F0',

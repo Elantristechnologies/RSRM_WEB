@@ -639,15 +639,15 @@ const EvolutionTimeline = () => {
                   '&:before':
                     index < timelineData.length - 1
                       ? {
-                          content: '""',
-                          position: 'absolute',
-                          left: '20px',
-                          top: '40px',
-                          bottom: 0,
-                          width: '2px',
-                          backgroundColor: '#ED018F',
-                          opacity: 0.3,
-                        }
+                        content: '""',
+                        position: 'absolute',
+                        left: '20px',
+                        top: '40px',
+                        bottom: 0,
+                        width: '2px',
+                        backgroundColor: '#ED018F',
+                        opacity: 0.3,
+                      }
                       : {},
                 }}
               >

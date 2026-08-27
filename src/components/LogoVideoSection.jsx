@@ -63,7 +63,7 @@ const LogoVideoSection = ({ videoId = 'tZeR1AGk_Uk' }) => {
           }}
         />
 
-        <Box sx={{ position: 'relative', zIndex: 2, maxWidth: 480, width: '100%' }}>
+        <Box sx={{ position: 'relative', zIndex: 2, maxWidth: 580, width: '100%' }}>
           {/* OVERLINE TAG */}
           <Typography
             variant="overline"
@@ -82,22 +82,22 @@ const LogoVideoSection = ({ videoId = 'tZeR1AGk_Uk' }) => {
           {/* LOGO BADGE */}
           <Box
             sx={{
-              width: { xs: 140, sm: 180, md: 200, lg: 225 },
-              height: { xs: 140, sm: 180, md: 200, lg: 225 },
+              width: { xs: 200, sm: 260, md: 300, lg: 340 },
+              height: { xs: 200, sm: 260, md: 300, lg: 340 },
               mx: 'auto',
               borderRadius: '50%',
               backgroundColor: '#FFFFFF',
-              boxShadow: '0 15px 40px rgba(61, 24, 86, 0.12), 0 0 30px rgba(192, 41, 143, 0.08)',
-              border: '3px solid rgba(192, 41, 143, 0.18)',
+              boxShadow: '0 18px 45px rgba(61, 24, 86, 0.14), 0 0 35px rgba(192, 41, 143, 0.1)',
+              border: '4px solid rgba(192, 41, 143, 0.2)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              p: { xs: 2, sm: 2.5, md: 2.8 },
-              mb: 2,
+              p: { xs: 1.8, sm: 2.2, md: 2.5 },
+              mb: 2.5,
               transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
               '&:hover': {
-                transform: 'scale(1.05)',
-                boxShadow: '0 20px 50px rgba(61, 24, 86, 0.18)',
+                transform: 'scale(1.04)',
+                boxShadow: '0 25px 55px rgba(61, 24, 86, 0.2)',
                 borderColor: '#C0298F',
               },
             }}
@@ -185,7 +185,7 @@ const LogoVideoSection = ({ videoId = 'tZeR1AGk_Uk' }) => {
           }}
         />
 
-        <Box sx={{ position: 'relative', zIndex: 2, maxWidth: '100%', width: '100%', px: { xs: 1, sm: 2 } }}>
+        <Box sx={{ position: 'relative', zIndex: 2, maxWidth: '100%', width: '100%', px: 0 }}>
           {/* OVERLINE TAG */}
           <Typography
             variant="overline"

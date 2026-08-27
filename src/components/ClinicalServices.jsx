@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Box,
   Container,
@@ -26,6 +27,7 @@ import MonitorHeartIcon from '@mui/icons-material/MonitorHeart';
 import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
 import CleanHandsIcon from '@mui/icons-material/CleanHands';
 import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafety';
+import DepartmentStaffAnalytics from './DepartmentStaffAnalytics';
 import PersonIcon from '@mui/icons-material/Person';
 import GroupsIcon from '@mui/icons-material/Groups';
 import ChildFriendlyIcon from '@mui/icons-material/ChildFriendly';
@@ -61,7 +63,7 @@ const all20ServicesCards = [
     bg: '#E8F5E9',
     color: '#2E7D32',
     borderColor: '#A5D6A7',
-    bullets: ['Obstetric Care and 24 hour CEMONC services', 'Preterm Clinic & High-Risk Obstetrics', 'Mentoring of Chennai Corporation Zone 1-5'],
+    bullets: ['Obstetric Care and 24 hour CEMONC services', 'Round-the-clock emergency maternal care', 'High-risk obstetrics & delivery unit'],
   },
   {
     id: 2,
@@ -71,187 +73,187 @@ const all20ServicesCards = [
     bg: '#F3E5F5',
     color: '#7B1FA2',
     borderColor: '#CE93D8',
-    bullets: ['Gynaecological Services with advanced Laparoscopic surgery', 'Infertility treatment - IUI services', 'Tumour Board Service'],
+    bullets: ['Gynaecological Services with advanced Laparoscopic surgery', 'Minimally invasive gynecological procedures', 'Specialized surgical recovery care'],
   },
   {
     id: 3,
-    title: 'NICU & Newborn Care',
+    title: 'NICU Care',
     subtitle: 'Specialized Paediatric Care',
     icon: <ChildCareIcon sx={{ fontSize: 32 }} />,
     bg: '#E3F2FD',
     color: '#1565C0',
     borderColor: '#90CAF9',
-    bullets: ['NICU Care & Preterm Intensive Care', 'KMC (Kangaroo Mother Care)', 'Audiometry for new born & Immunisation'],
+    bullets: ['NICU Care & Preterm Intensive Care Unit', 'Specialized newborn life support & monitoring', 'Dedicated neonatal nursing team'],
   },
   {
     id: 4,
-    title: 'Critical Care & Wards',
-    subtitle: 'Intensive Life Support',
-    icon: <MonitorHeartIcon sx={{ fontSize: 32 }} />,
-    bg: '#FFF3E0',
-    color: '#E65100',
-    borderColor: '#FFCC80',
-    bullets: ['Availability of ICU Care with ventilators', 'Availability of Special Ward', 'Family Planning Services & JSSK'],
-  },
-  {
-    id: 5,
-    title: 'Cancer Screening & Clinics',
-    subtitle: 'Early Prevention & Care',
-    icon: <MedicalServicesIcon sx={{ fontSize: 32 }} />,
-    bg: '#FCE4EC',
-    color: '#C2185B',
-    borderColor: '#F48FB1',
-    bullets: ['Cancer Screening (Mammogram & Colposcopy)', 'Adolescent Health Clinic', 'Post Menopausal Clinic'],
-  },
-  {
-    id: 6,
-    title: 'Diagnostics & Blood Bank',
-    subtitle: '24/7 Laboratory & Imaging',
-    icon: <BloodtypeIcon sx={{ fontSize: 32 }} />,
-    bg: '#E0F2F1',
-    color: '#00695C',
-    borderColor: '#80CBC4',
-    bullets: ['24 hrs Laboratory service and X ray imaging', 'Ultrasound services for Gynaec & Obstetric cases', 'Advanced Blood Component Separation'],
-  },
-  {
-    id: 7,
     title: 'Family Planning Services',
     subtitle: 'Reproductive Care',
     icon: <FamilyRestroomIcon sx={{ fontSize: 32 }} />,
     bg: '#FFF3E0',
     color: '#E65100',
     borderColor: '#FFCC80',
-    bullets: ['Comprehensive counselling', 'Post-partum contraceptive guidance'],
+    bullets: ['Family Planning Services & comprehensive guidance', 'Post-partum contraceptive advice & counseling', 'Free contraceptive methods distribution'],
   },
   {
-    id: 8,
-    title: 'Routine Immunisation',
+    id: 5,
+    title: 'Immunisation',
     subtitle: 'Infant Vaccinations',
     icon: <VaccinesIcon sx={{ fontSize: 32 }} />,
     bg: '#E0F2F1',
     color: '#00695C',
     borderColor: '#80CBC4',
-    bullets: ['Essential newborn vaccinations', 'Dedicated immunization schedules'],
+    bullets: ['Routine newborn & infant immunisation', 'Essential vaccination schedule management', 'Dedicated weekly immunization clinics'],
   },
   {
-    id: 9,
+    id: 6,
     title: 'Audiometry for Newborn',
     subtitle: 'Hearing Screening',
     icon: <HearingIcon sx={{ fontSize: 32 }} />,
     bg: '#FCE4EC',
     color: '#C2185B',
     borderColor: '#F48FB1',
-    bullets: ['Non-invasive hearing assessment', 'Early defect detection unit'],
+    bullets: ['Audiometry for new born infants', 'Non-invasive Otoacoustic Emission (OAE) testing', 'Early hearing defect detection unit'],
   },
   {
-    id: 10,
+    id: 7,
+    title: 'ICU Care & Ventilators',
+    subtitle: 'Intensive Life Support',
+    icon: <MonitorHeartIcon sx={{ fontSize: 32 }} />,
+    bg: '#FFF3E0',
+    color: '#E65100',
+    borderColor: '#FFCC80',
+    bullets: ['Availability of ICU Care with ventilators', '24/7 critical maternal care support', 'Advanced hemodynamic monitoring'],
+  },
+  {
+    id: 8,
+    title: 'Cancer Screening',
+    subtitle: 'Early Prevention & Care',
+    icon: <MedicalServicesIcon sx={{ fontSize: 32 }} />,
+    bg: '#FCE4EC',
+    color: '#C2185B',
+    borderColor: '#F48FB1',
+    bullets: ['Cancer Screening (Mammogram & Colposcopy)', 'Digital Mammography for breast screening', 'Colposcopy evaluation for cervical health'],
+  },
+  {
+    id: 9,
     title: 'Infertility Treatment (IUI)',
     subtitle: 'Reproductive Medicine',
     icon: <CleanHandsIcon sx={{ fontSize: 32 }} />,
     bg: '#E8F5E9',
     color: '#2E7D32',
     borderColor: '#A5D6A7',
-    bullets: ['Intrauterine Insemination (IUI)', 'Comprehensive fertility workup'],
+    bullets: ['Infertility treatment - IUI services', 'Intrauterine Insemination clinical procedures', 'Comprehensive fertility evaluation & workup'],
   },
   {
-    id: 11,
+    id: 10,
     title: 'Adolescent Clinic',
     subtitle: 'Youth Health',
     icon: <HealthAndSafetyIcon sx={{ fontSize: 32 }} />,
     bg: '#E0F7FA',
     color: '#00838F',
     borderColor: '#80DEEA',
-    bullets: ['Pubertal health guidance', 'Nutritional & wellness support'],
+    bullets: ['Adolescent Health Clinic guidance', 'Pubertal health and nutrition support', 'Anemia correction & wellness counseling'],
   },
   {
-    id: 12,
+    id: 11,
     title: 'Post Menopausal Clinic',
     subtitle: 'Senior Women Wellness',
     icon: <PersonIcon sx={{ fontSize: 32 }} />,
     bg: '#FFF8E1',
     color: '#F57F17',
     borderColor: '#FFE082',
-    bullets: ['Hormonal & bone health care', 'Senior health screening'],
+    bullets: ['Post Menopausal Health Clinic', 'Hormonal replacement & bone health guidance', 'Comprehensive senior women screening'],
   },
   {
-    id: 13,
+    id: 12,
     title: 'Tumour Board Service',
     subtitle: 'Oncology Review',
     icon: <GroupsIcon sx={{ fontSize: 32 }} />,
     bg: '#EDE7F6',
     color: '#512DA8',
     borderColor: '#B39DDB',
-    bullets: ['Multidisciplinary cancer board', 'Customized oncological care'],
+    bullets: ['Multidisciplinary Tumour Board Service', 'Customized gynec-oncology case evaluation', 'Specialized surgical & oncology planning'],
   },
   {
-    id: 14,
+    id: 13,
     title: 'Preterm Clinic',
     subtitle: 'High-Risk Follow-Up',
     icon: <ChildFriendlyIcon sx={{ fontSize: 32 }} />,
     bg: '#E1F5FE',
     color: '#0277BD',
     borderColor: '#81D4FA',
-    bullets: ['Specialized premature baby care', 'Developmental tracking'],
+    bullets: ['Preterm Clinic for premature baby follow-up', 'High-risk infant growth assessment', 'Developmental milestone tracking'],
   },
   {
-    id: 15,
-    title: 'Kangaroo Mother Care',
-    subtitle: 'Thermal Care (KMC)',
+    id: 14,
+    title: 'KMC (Kangaroo Care)',
+    subtitle: 'Thermal Care',
     icon: <VolunteerActivismIcon sx={{ fontSize: 32 }} />,
     bg: '#FCE4EC',
     color: '#AD1457',
     borderColor: '#F48FB1',
-    bullets: ['Skin-to-skin thermal regulation', 'Enhanced maternal bonding'],
+    bullets: ['KMC (Kangaroo Mother Care) unit', 'Skin-to-skin thermal regulation for infants', 'Enhanced maternal bonding & lactation support'],
   },
   {
-    id: 16,
+    id: 15,
     title: '24 hrs Lab & X-Ray',
     subtitle: 'Diagnostic Testing',
     icon: <ScienceIcon sx={{ fontSize: 32 }} />,
     bg: '#E0F2F1',
     color: '#004D40',
     borderColor: '#80CBC4',
-    bullets: ['24/7 clinical lab services', 'Digital diagnostic X-ray imaging'],
+    bullets: ['24 hrs Laboratory service and X ray imaging', 'Emergency biochemistry & hematology testing', 'Round-the-clock diagnostic imaging'],
   },
   {
-    id: 17,
+    id: 16,
     title: 'Ultrasound Services',
-    subtitle: 'Obstetric & Gynaec Imaging',
+    subtitle: 'Gynaec & Obstetric Imaging',
     icon: <MedicalServicesIcon sx={{ fontSize: 32 }} />,
     bg: '#F3E5F5',
     color: '#8E24AA',
     borderColor: '#CE93D8',
-    bullets: ['Fetal anomaly Doppler scans', 'Pelvic ultrasound imaging'],
+    bullets: ['Ultrasound services for Gynaec and Obstetric cases', 'High-resolution Doppler fetal anomaly scans', 'Pelvic & obstetric ultrasonography'],
   },
   {
-    id: 18,
+    id: 17,
     title: 'Blood Component Separation',
     subtitle: 'Blood Bank Unit',
     icon: <BloodtypeIcon sx={{ fontSize: 32 }} />,
     bg: '#FFEBEE',
     color: '#C62828',
     borderColor: '#EF9A9A',
-    bullets: ['PRBC, FFP & Platelet separation', '24/7 emergency blood supply'],
+    bullets: ['Advanced Blood Component Separation', 'PRBC, FFP & Platelet component processing', '24/7 emergency blood bank supply'],
   },
   {
-    id: 19,
+    id: 18,
     title: 'JSSK Scheme',
     subtitle: 'Janani Shishu Suraksha',
     icon: <LocalHospitalIcon sx={{ fontSize: 32 }} />,
     bg: '#E8F5E9',
     color: '#2E7D32',
     borderColor: '#A5D6A7',
-    bullets: ['100% free maternal care', 'Free transport & diet benefits'],
+    bullets: ['JSSK (Janani Shishu Suraksha Karyakram)', '100% free maternal care & delivery entitlements', 'Free emergency transport & nutritious diet'],
   },
   {
-    id: 20,
+    id: 19,
     title: 'Mentoring Chennai Corp',
     subtitle: 'Public Health (Zone 1-5)',
     icon: <SchoolIcon sx={{ fontSize: 32 }} />,
     bg: '#E3F2FD',
     color: '#1565C0',
     borderColor: '#90CAF9',
-    bullets: ['Clinical supervision for Zone 1-5', 'Staff training & guidance'],
+    bullets: ['Mentoring of Chennai Corporation Zone 1-5', 'Clinical quality audit & staff mentoring', 'Zone 1-5 maternal referral pathway support'],
+  },
+  {
+    id: 20,
+    title: 'Special Ward',
+    subtitle: 'Inpatient Care',
+    icon: <LocalHospitalIcon sx={{ fontSize: 32 }} />,
+    bg: '#FFF8E1',
+    color: '#E65100',
+    borderColor: '#FFE082',
+    bullets: ['Availability of Special Ward for inpatient care', 'Private post-operative & recovery rooms', 'Dedicated maternal & nursing attention'],
   },
 ];
 
@@ -294,6 +296,7 @@ const govtSchemes = [
 ];
 
 const ClinicalServices = () => {
+  const navigate = useNavigate();
   const scrollRef = useRef(null);
 
   // Fullscreen Interactive Zoom & Pan State for Floor Map
@@ -375,15 +378,16 @@ const ClinicalServices = () => {
     <Box
       id="services"
       sx={{
-        py: { xs: 8, md: 12 },
+        pt: { xs: 6, md: 9 },
+        pb: { xs: 2, md: 3 },
         backgroundColor: '#FAFAFC',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
       <Container maxWidth={false} disableGutters sx={{ px: { xs: 2.5, sm: 4, md: 6, lg: 7 }, width: '100%' }}>
-        {/* Header 1: Clinical Services */}
-        <Box sx={{ textAlign: 'center', mb: { xs: 5, md: 7 } }}>
+        {/* Header 1: Specialities Provided */}
+        <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
           <Typography
             variant="overline"
             sx={{
@@ -395,7 +399,7 @@ const ClinicalServices = () => {
               mb: 0.8,
             }}
           >
-            CLINICAL SERVICES
+            GOVT RSRM LYING IN HOSPITAL
           </Typography>
 
           <Typography
@@ -406,12 +410,12 @@ const ClinicalServices = () => {
               color: '#1F2A44',
               fontSize: { xs: '1.6rem', sm: '2.3rem', md: '2.8rem' },
               lineHeight: 1.2,
-              mb: 1.2,
+              mb: 1,
               textTransform: 'uppercase',
               letterSpacing: '0.03em',
             }}
           >
-            Specialized Care. Advanced Facilities.
+            SPECIALITIES PROVIDED SERVICES
           </Typography>
 
           <Typography
@@ -613,6 +617,10 @@ const ClinicalServices = () => {
                   {/* Bottom Action Pill Button */}
                   <Button
                     variant="outlined"
+                    onClick={() => {
+                      navigate(`/services?id=${service.id}`);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
                     sx={{
                       borderColor: service.color,
                       color: service.color,
@@ -756,7 +764,7 @@ const ClinicalServices = () => {
                 letterSpacing: '0.03em',
               }}
             >
-              GOVERNMENT SCHEME
+              GOVERNMENT SCHEMES
             </Typography>
           </Box>
 
@@ -822,6 +830,9 @@ const ClinicalServices = () => {
               </Card>
             ))}
           </Box>
+
+          {/* Department Staff Strength & Analytics Box (Placed at the bottom of SCHEMES section) */}
+          <DepartmentStaffAnalytics />
         </Box>
       </Container>
 

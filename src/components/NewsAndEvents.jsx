@@ -3,12 +3,14 @@
 // Displays government maternal healthcare schemes and announcements.
 // =================================================================================
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Box,
   Container,
   Typography,
   Card,
   CardContent,
+  Button,
 } from '@mui/material';
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 
@@ -46,6 +48,8 @@ const govtSchemes = [
 ];
 
 const NewsAndEvents = () => {
+  const navigate = useNavigate();
+
   return (
     <Box
       id="news"
@@ -83,7 +87,7 @@ const NewsAndEvents = () => {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
             gap: { xs: 2, sm: 2.5, md: 3 },
             width: '100%',
           }}
@@ -142,6 +146,32 @@ const NewsAndEvents = () => {
               </CardContent>
             </Card>
           ))}
+        </Box>
+
+        {/* Button to navigate to Dedicated News & Construction Page */}
+        <Box sx={{ textAlign: 'center', mt: 4 }}>
+          <Button
+            variant="contained"
+            onClick={() => {
+              navigate('/news-events');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            sx={{
+              backgroundColor: '#ED018F',
+              color: '#FFFFFF',
+              fontWeight: 800,
+              fontSize: '0.85rem',
+              py: 1.2,
+              px: 3.5,
+              borderRadius: '10px',
+              boxShadow: '0 6px 20px rgba(237, 1, 143, 0.35)',
+              '&:hover': {
+                backgroundColor: '#C0298F',
+              },
+            }}
+          >
+            VIEW CONSTRUCTION & NEWS UPDATES →
+          </Button>
         </Box>
       </Container>
     </Box>

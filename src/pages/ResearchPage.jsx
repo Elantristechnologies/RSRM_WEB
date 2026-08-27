@@ -245,19 +245,19 @@ const ResearchPage = () => {
       <Navbar />
 
       {/* Main Container spacing from Top Fixed Navbar */}
-      <Box sx={{ pt: { xs: 8, md: 9 } }}>
-        {/* Page Hero Banner matching User Mock Image 1 */}
+      <Box sx={{ pt: { xs: 7, md: 8 } }}>
+        {/* Page Hero Banner - Compact Sleek Height */}
         <Box
           sx={{
             position: 'relative',
             width: '100%',
-            py: { xs: 6, md: 9 },
+            py: { xs: 2.2, md: 2.8 },
             px: { xs: 2.5, sm: 4, md: 6 },
-            background: 'linear-gradient(135deg, rgba(31, 26, 77, 0.93) 0%, rgba(192, 41, 143, 0.88) 100%)',
-            color: '#FFFFFF',
+            background: 'linear-gradient(135deg, rgba(162, 50, 126, 0.92) 0%, rgba(188, 44, 140, 0.88) 100%)',
+            color: '#1F2A44',
             textAlign: 'center',
             overflow: 'hidden',
-            boxShadow: '0 8px 30px rgba(31, 26, 77, 0.25)',
+            boxShadow: '0 4px 20px rgba(162, 50, 126, 0.2)',
             '&::before': {
               content: '""',
               position: 'absolute',
@@ -268,7 +268,7 @@ const ResearchPage = () => {
               backgroundImage: `url(${RESEARCH_HERO_BG})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
-              opacity: 0.22,
+              opacity: 0.25,
               mixBlendMode: 'luminosity',
               pointerEvents: 'none',
             },
@@ -279,13 +279,14 @@ const ResearchPage = () => {
               variant="h1"
               sx={{
                 fontFamily: '"Times New Roman", Times, serif',
-                fontWeight: 800,
-                fontSize: { xs: '2rem', sm: '2.8rem', md: '3.4rem' },
+                fontWeight: 900,
+                fontSize: { xs: '1.5rem', sm: '2rem', md: '2.4rem' },
                 lineHeight: 1.15,
                 letterSpacing: '0.04em',
                 textTransform: 'uppercase',
-                mb: 1.5,
-                textShadow: '0 4px 16px rgba(0,0,0,0.3)',
+                mb: 0.3,
+                color: '#1F2A44',
+                textShadow: '0 1px 2px rgba(255,255,255,0.2)',
               }}
             >
               RESEARCH & PUBLICATIONS
@@ -295,9 +296,9 @@ const ResearchPage = () => {
             <Typography
               variant="body2"
               sx={{
-                fontSize: { xs: '0.85rem', sm: '0.95rem' },
-                fontWeight: 600,
-                color: 'rgba(255, 255, 255, 0.85)',
+                fontSize: { xs: '0.8rem', sm: '0.875rem' },
+                fontWeight: 700,
+                color: '#FFFFFF',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -307,8 +308,8 @@ const ResearchPage = () => {
               <Link to="/" style={{ color: '#FFFFFF', textDecoration: 'none' }}>
                 Home
               </Link>
-              <Box component="span" sx={{ opacity: 0.7 }}>›</Box>
-              <Box component="span" sx={{ color: '#FDF0F7', fontWeight: 700 }}>
+              <Box component="span" sx={{ opacity: 0.85 }}>›</Box>
+              <Box component="span" sx={{ color: '#FFFFFF', fontWeight: 800 }}>
                 Research & Publications
               </Box>
             </Typography>
@@ -316,18 +317,18 @@ const ResearchPage = () => {
         </Box>
 
         {/* Research Main Content Area */}
-        <Container maxWidth={false} disableGutters sx={{ py: { xs: 6, md: 9 }, px: { xs: 2.5, sm: 4, md: 6, lg: 7 }, width: '100%' }}>
+        <Container maxWidth={false} disableGutters sx={{ pt: { xs: 2, md: 2.5 }, pb: { xs: 4, md: 6 }, px: { xs: 2.5, sm: 4, md: 6, lg: 7 }, width: '100%' }}>
           {/* Section Header matching 2-header style */}
-          <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
+          <Box sx={{ textAlign: 'center', mb: { xs: 1.5, md: 2 } }}>
             <Typography
               variant="overline"
               sx={{
                 color: '#ED018F',
                 fontWeight: 800,
                 letterSpacing: '0.18em',
-                fontSize: { xs: '0.85rem', sm: '0.95rem' },
+                fontSize: { xs: '0.72rem', sm: '0.8rem' },
                 display: 'block',
-                mb: 0.8,
+                mb: 0.3,
               }}
             >
               POSTGRADUATE & FACULTY THESIS
@@ -339,9 +340,9 @@ const ResearchPage = () => {
                 fontFamily: '"Times New Roman", Times, serif',
                 fontWeight: 800,
                 color: '#1F2A44',
-                fontSize: { xs: '1.6rem', sm: '2.3rem', md: '2.8rem' },
-                lineHeight: 1.2,
-                mb: 1.5,
+                fontSize: { xs: '1.2rem', sm: '1.5rem', md: '1.8rem' },
+                lineHeight: 1.15,
+                mb: 0.5,
                 textTransform: 'uppercase',
                 letterSpacing: '0.03em',
               }}
@@ -354,10 +355,10 @@ const ResearchPage = () => {
               sx={{
                 color: '#5C5A66',
                 fontWeight: 500,
-                fontSize: { xs: '0.9rem', md: '1.05rem' },
-                maxWidth: 820,
+                fontSize: { xs: '0.78rem', md: '0.85rem' },
+                maxWidth: 680,
                 mx: 'auto',
-                lineHeight: 1.6,
+                lineHeight: 1.4,
               }}
             >
               A compilation of research and thesis work carried out by our doctors and postgraduate students to contribute to evidence-based care and medical advancements.

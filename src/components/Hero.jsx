@@ -87,7 +87,7 @@ const Hero = () => {
             bottom: 0,
             background: { // Gradient shade: Left side white ah irukkum, Right side photo theriyum
               xs: 'linear-gradient(to bottom, #FFFFFF 0%, rgba(255,255,255,0.92) 50%, rgba(255,255,255,0) 80%)',
-              md: 'linear-gradient(to right, #FFFFFF 0%, #FFFFFF 8%, rgba(255,255,255,0.85) 20%, rgba(255,255,255,0) 68%)', 
+              md: 'linear-gradient(to right, #FFFFFF 0%, #FFFFFF 8%, rgba(255,255,255,0.85) 20%, rgba(255,255,255,0) 68%)',
             },
             pointerEvents: 'none', // Mouse interaction block panna
           }}
@@ -130,7 +130,7 @@ const Hero = () => {
         <Grid container alignItems="center">
           <Grid item xs={12} md={7} lg={6.5}>
             <Stack direction="row" spacing={{ md: 2.5, lg: 3 }} alignItems="flex-start">
-              
+
               {/* DESKTOP VERTICAL SOCIAL MEDIA ICONS BAR: */}
               <Box
                 sx={{

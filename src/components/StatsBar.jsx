@@ -138,7 +138,7 @@ const StatsBar = () => {
         ref={barRef}
         sx={{
           backgroundColor: '#FFFFFF', // Clean White background
-          borderRadius: { xs: 4, md: 6 }, // Rounded card corners
+          borderRadius: { xs: '14px', md: '18px' }, // Reduced border radius for sleek clean corners
           boxShadow: '0 16px 40px rgba(61, 24, 86, 0.08)', // Floating card shadow
           px: { xs: 2, sm: 3, md: 4 }, // Horizontal padding inside card
           py: { xs: 2, md: 2.5 }, // Vertical padding inside card

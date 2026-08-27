@@ -1,9 +1,8 @@
 // =================================================================================
-// PHOTO GALLERY, CONTACT FORM & LOCATION MAP SECTION (src/components/GalleryContact.jsx):
-// Renders the 3-column section containing:
-// 1. Photo Gallery & Embedded Interactive Google Map
-// 2. Emergency Contact Form (Name, Email, Phone, Message)
-// 3. Hospital Location Address & Emergency Contact Details
+// FOOTER ENQUIRIES, ADDRESS & CONTACT FORM SECTION (src/components/GalleryContact.jsx):
+// Renders the 2-column section containing:
+// 1. Hospital Address, Timings, Enquiries & Interactive Google Map (White Box Card)
+// 2. Send Us A Message Contact Form (Right Side)
 // =================================================================================
 import React, { useState } from 'react';
 import {
@@ -15,18 +14,20 @@ import {
   Snackbar,
   Alert,
   Grid,
+  Link,
+  Stack,
+  Divider,
 } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-
-// PHOTO GALLERY IMAGE ASSET URLS:
-const GALLERY_IMG_1 = 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=400&q=80';
-const GALLERY_IMG_2 = 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80';
-const GALLERY_IMG_3 = 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=400&q=80';
-const GALLERY_IMG_4 = 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=400&q=80';
-const HERITAGE_BUILDING_RIGHT_IMG = '/stanley_heritage_building.png';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import DirectionsIcon from '@mui/icons-material/Directions';
+import PhoneIcon from '@mui/icons-material/Phone';
+import EmailIcon from '@mui/icons-material/Email';
 
 // GOOGLE MAPS LOCATION EMBED URL: (Govt RSRM Lying In Hospital Royapuram Chennai)
 const GOOGLE_MAP_EMBED_URL = 'https://maps.google.com/maps?q=Govt%20RSRM%20Lying%20In%20Hospital%20Royapuram%20Chennai&t=&z=15&ie=UTF8&iwloc=&output=embed';
+const GOOGLE_MAPS_DIRECTIONS_URL = 'https://maps.google.com/?q=Govt+RSRM+Lying+In+Hospital+Royapuram+Chennai';
 
 const GalleryContact = () => {
   const [formData, setFormData] = useState({
@@ -49,32 +50,33 @@ const GalleryContact = () => {
 
   return (
     <Box
-      id="gallery"
+      id="contact"
       sx={{
-        py: { xs: 2.5, md: 3 }, // Compact vertical padding
+        py: { xs: 3, md: 4.5 },
         backgroundColor: '#130924',
         color: '#FFFFFF',
         position: 'relative',
         overflow: 'hidden',
         width: '100%',
+        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
       }}
     >
       <Container maxWidth={false} disableGutters sx={{ px: { xs: 2.5, sm: 4, md: 6, lg: 7 }, width: '100%' }}>
-        {/* Compact 3-Column Flex Row: Gallery (Left 46%) | Form (Middle 32%) | Sidebar (Right 22%) */}
+        {/* 2-Column Layout: Address, Enquiries & Map Card (~60%) | Contact Form Right (~40%) */}
         <Box
           sx={{
             display: 'flex',
             flexDirection: { xs: 'column', lg: 'row' },
-            gap: 2.5,
+            gap: { xs: 3, lg: 3.5 },
             alignItems: 'stretch',
             width: '100%',
           }}
         >
-          {/* Left Block: Gallery Title + White Framed Box (2x2 Photos + Google Map) (~46% Width) */}
+          {/* COLUMN 1 (LEFT): Address, Timings, Enquiries & Google Map Card (~60% Width) */}
           <Box
             sx={{
-              flex: { xs: '1 1 100%', lg: '0 0 46%' },
-              width: { xs: '100%', lg: '46%' },
+              flex: { xs: '1 1 100%', lg: '0 0 60%' },
+              width: { xs: '100%', lg: '60%' },
               display: 'flex',
               flexDirection: 'column',
             }}
@@ -83,7 +85,7 @@ const GalleryContact = () => {
               variant="overline"
               sx={{
                 color: '#C0298F',
-                fontWeight: 700,
+                fontWeight: 800,
                 letterSpacing: '0.15em',
                 fontSize: '0.725rem',
                 display: 'block',
@@ -91,81 +93,177 @@ const GalleryContact = () => {
                 lineHeight: 1,
               }}
             >
-              GALLERY
+              HOSPITAL LOCATION, ADDRESS & ENQUIRIES
             </Typography>
 
-            {/* Compact Rounded White Box Frame */}
+            {/* Rounded White Box Card */}
             <Box
               sx={{
                 backgroundColor: '#FFFFFF',
-                borderRadius: 3.5,
-                p: 0.8,
+                borderRadius: '12px',
+                p: { xs: 2, sm: 2.5 },
                 boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
+                color: '#1F2A44',
                 display: 'flex',
-                flexDirection: { xs: 'column', sm: 'row' },
-                gap: 0.8,
+                flexDirection: 'column',
+                justifyContent: 'space-between',
                 flexGrow: 1,
-                minHeight: { sm: 180, md: 195 },
-                maxHeight: { sm: 200, md: 210 },
+                gap: 1.5,
               }}
             >
-              {/* 2x2 Photo Grid Collage */}
-              <Box
-                sx={{
-                  flex: { xs: '1 1 100%', sm: '1 1 50%' },
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(2, 1fr)',
-                  gap: 0.6,
-                  height: '100%',
-                }}
-              >
-                {[GALLERY_IMG_1, GALLERY_IMG_2, GALLERY_IMG_3, GALLERY_IMG_4].map((img, i) => (
-                  <Box
-                    key={i}
-                    component="img"
-                    src={img}
-                    alt={`Gallery item ${i + 1}`}
-                    sx={{
-                      width: '100%',
-                      height: '100%',
-                      minHeight: 80,
-                      objectFit: 'cover',
-                      borderRadius: 1.5,
-                    }}
-                  />
-                ))}
-              </Box>
+              {/* Card Content: Details & Enquiries (Left) & Google Map Embed (Right) */}
+              <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 2, alignItems: 'stretch', height: '100%' }}>
+                {/* Left Side Details & Enquiries */}
+                <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 1.2 }}>
+                  {/* Address Section */}
+                  <Box>
+                    <Typography
+                      variant="subtitle2"
+                      sx={{
+                        fontWeight: 800,
+                        fontSize: '0.85rem',
+                        color: '#1F2A44',
+                        mb: 0.3,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 0.4,
+                      }}
+                    >
+                      <LocationOnIcon sx={{ fontSize: 17, color: '#C0298F' }} />
+                      Address
+                    </Typography>
+                    <Typography variant="body2" sx={{ color: '#555461', fontSize: '0.775rem', lineHeight: 1.4 }}>
+                      W Cemetery Rd, Mottai Thottam, Royapuram, Chennai, TN 600013
+                    </Typography>
+                  </Box>
 
-              {/* Google Maps Embed */}
-              <Box
-                sx={{
-                  flex: { xs: '1 1 100%', sm: '1 1 50%' },
-                  borderRadius: 1.5,
-                  overflow: 'hidden',
-                  height: '100%',
-                  minHeight: 160,
-                  border: '1px solid rgba(0, 0, 0, 0.08)',
-                }}
-              >
-                <iframe
-                  title="Govt RSRM Lying In Hospital Map"
-                  src={GOOGLE_MAP_EMBED_URL}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen=""
-                  loading="lazy"
-                />
+                  <Divider sx={{ borderStyle: 'dashed', borderColor: 'rgba(61, 24, 86, 0.12)', my: 0.2 }} />
+
+                  {/* Row: Hospital Enquiry (Left) & Timings (Right) */}
+                  <Grid container spacing={1.5}>
+                    {/* General Hospital Enquiry */}
+                    <Grid item xs={12} sm={6}>
+                      <Typography
+                        variant="subtitle2"
+                        sx={{
+                          fontWeight: 800,
+                          color: '#1F2A44',
+                          fontSize: '0.825rem',
+                          mb: 0.4,
+                        }}
+                      >
+                        Hospital Enquiry:-
+                      </Typography>
+                      <Stack spacing={0.3}>
+                        <Typography
+                          variant="caption"
+                          sx={{
+                            color: '#555461',
+                            fontSize: '0.75rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 0.5,
+                          }}
+                        >
+                          <PhoneIcon sx={{ fontSize: 14, color: '#C0298F' }} />
+                          <strong>Call Us:</strong> (+91) 9884060315
+                        </Typography>
+                        <Typography
+                          variant="caption"
+                          sx={{
+                            color: '#555461',
+                            fontSize: '0.75rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 0.5,
+                          }}
+                        >
+                          <EmailIcon sx={{ fontSize: 14, color: '#C0298F' }} />
+                          <strong>Mail Us:</strong> rsrmhospital@gmail.com
+                        </Typography>
+                      </Stack>
+                    </Grid>
+
+                    {/* Timings (In place of Emergency Enquiry) */}
+                    <Grid item xs={12} sm={6}>
+                      <Typography
+                        variant="subtitle2"
+                        sx={{
+                          fontWeight: 800,
+                          color: '#1F2A44',
+                          fontSize: '0.825rem',
+                          mb: 0.4,
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 0.4,
+                        }}
+                      >
+                        <AccessTimeIcon sx={{ fontSize: 16, color: '#C0298F' }} />
+                        Timings:-
+                      </Typography>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#1F2A44', fontSize: '0.75rem', display: 'block', mb: 0.2 }}>
+                        Mon - Sun
+                      </Typography>
+                      <Typography variant="caption" sx={{ color: '#555461', fontSize: '0.75rem', display: 'block' }}>
+                        11:00 AM - 05:00 PM
+                      </Typography>
+                    </Grid>
+                  </Grid>
+
+                  {/* Get Directions Link */}
+                  <Box sx={{ pt: 0.8, borderTop: '1px dashed rgba(61, 24, 86, 0.12)' }}>
+                    <Link
+                      href={GOOGLE_MAPS_DIRECTIONS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      underline="hover"
+                      sx={{
+                        color: '#00838F',
+                        fontWeight: 800,
+                        fontSize: '0.775rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 0.4,
+                        '&:hover': { color: '#005662' },
+                      }}
+                    >
+                      <DirectionsIcon sx={{ fontSize: 16 }} />
+                      Get Directions
+                    </Link>
+                  </Box>
+                </Box>
+
+                {/* Right Side: Embedded Google Map */}
+                <Box
+                  sx={{
+                    width: { xs: '100%', sm: '180px', md: '210px' },
+                    height: { xs: '140px', sm: '100%' },
+                    minHeight: 150,
+                    borderRadius: '10px',
+                    overflow: 'hidden',
+                    flexShrink: 0,
+                    border: '1px solid rgba(0, 0, 0, 0.1)',
+                  }}
+                >
+                  <iframe
+                    title="Govt RSRM Lying In Hospital Map"
+                    src={GOOGLE_MAP_EMBED_URL}
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen=""
+                    loading="lazy"
+                  />
+                </Box>
               </Box>
             </Box>
           </Box>
 
-          {/* Middle Block: Compact Contact Form (~32% Width) */}
+          {/* COLUMN 2 (RIGHT): Send Us A Message Form (~40% Width) */}
           <Box
-            id="contact"
             sx={{
-              flex: { xs: '1 1 100%', lg: '0 0 32%' },
-              width: { xs: '100%', lg: '32%' },
+              flex: { xs: '1 1 100%', lg: '0 0 40%' },
+              width: { xs: '100%', lg: '40%' },
               display: 'flex',
               flexDirection: 'column',
             }}
@@ -174,7 +272,7 @@ const GalleryContact = () => {
               variant="overline"
               sx={{
                 color: 'rgba(255, 255, 255, 0.85)',
-                fontWeight: 700,
+                fontWeight: 800,
                 letterSpacing: '0.12em',
                 fontSize: '0.725rem',
                 display: 'block',
@@ -186,7 +284,8 @@ const GalleryContact = () => {
             </Typography>
 
             <Box component="form" onSubmit={handleSubmit} sx={{ flexGrow: 1 }}>
-              <Grid container spacing={1}>
+              <Grid container spacing={1.2}>
+                {/* Row 1: Your Name (50%) & Email Address (50%) */}
                 <Grid item xs={6}>
                   <TextField
                     fullWidth
@@ -199,11 +298,11 @@ const GalleryContact = () => {
                     size="small"
                     sx={{
                       backgroundColor: '#FFFFFF',
-                      borderRadius: 1.5,
+                      borderRadius: '10px',
                       '& .MuiOutlinedInput-root': {
-                        fontSize: '0.775rem',
-                        borderRadius: 1.5,
-                        py: 0.2,
+                        fontSize: '0.825rem',
+                        borderRadius: '10px',
+                        height: '42px',
                       },
                     }}
                   />
@@ -222,17 +321,18 @@ const GalleryContact = () => {
                     size="small"
                     sx={{
                       backgroundColor: '#FFFFFF',
-                      borderRadius: 1.5,
+                      borderRadius: '10px',
                       '& .MuiOutlinedInput-root': {
-                        fontSize: '0.775rem',
-                        borderRadius: 1.5,
-                        py: 0.2,
+                        fontSize: '0.825rem',
+                        borderRadius: '10px',
+                        height: '42px',
                       },
                     }}
                   />
                 </Grid>
 
-                <Grid item xs={12}>
+                {/* Row 2: Phone Number (50%) & Your Message (50%) */}
+                <Grid item xs={6}>
                   <TextField
                     fullWidth
                     placeholder="Phone Number"
@@ -243,22 +343,20 @@ const GalleryContact = () => {
                     size="small"
                     sx={{
                       backgroundColor: '#FFFFFF',
-                      borderRadius: 1.5,
+                      borderRadius: '10px',
                       '& .MuiOutlinedInput-root': {
-                        fontSize: '0.775rem',
-                        borderRadius: 1.5,
-                        py: 0.2,
+                        fontSize: '0.825rem',
+                        borderRadius: '10px',
+                        height: '42px',
                       },
                     }}
                   />
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid item xs={6}>
                   <TextField
                     fullWidth
                     required
-                    multiline
-                    rows={1.6}
                     placeholder="Your Message"
                     name="message"
                     value={formData.message}
@@ -267,16 +365,18 @@ const GalleryContact = () => {
                     size="small"
                     sx={{
                       backgroundColor: '#FFFFFF',
-                      borderRadius: 1.5,
+                      borderRadius: '10px',
                       '& .MuiOutlinedInput-root': {
-                        fontSize: '0.775rem',
-                        borderRadius: 1.5,
+                        fontSize: '0.825rem',
+                        borderRadius: '10px',
+                        height: '42px',
                       },
                     }}
                   />
                 </Grid>
 
-                <Grid item xs={12}>
+                {/* Submit Button */}
+                <Grid item xs={12} sm={6}>
                   <Button
                     type="submit"
                     variant="contained"
@@ -284,11 +384,11 @@ const GalleryContact = () => {
                     sx={{
                       backgroundColor: '#C0298F',
                       color: '#FFFFFF',
-                      py: 0.8,
+                      py: 1,
                       px: 2.5,
-                      fontSize: '0.725rem',
+                      fontSize: '0.775rem',
                       fontWeight: 700,
-                      borderRadius: '6px',
+                      borderRadius: '10px',
                       width: '100%',
                       boxShadow: '0 4px 12px rgba(192, 41, 143, 0.4)',
                       '&:hover': {
@@ -300,78 +400,6 @@ const GalleryContact = () => {
                   </Button>
                 </Grid>
               </Grid>
-            </Box>
-          </Box>
-
-          {/* Right Block: Compact Building Sidebar with VIEW FULL GALLERY button (~22% Width) */}
-          <Box
-            sx={{
-              flex: { xs: '1 1 100%', lg: '0 0 22%' },
-              width: { xs: '100%', lg: '22%' },
-              position: 'relative',
-              borderRadius: 3.5,
-              overflow: 'hidden',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'flex-start',
-              alignItems: 'flex-end',
-              p: 1.5,
-              minHeight: { xs: 160, lg: 'auto' },
-              maxHeight: { lg: 240 },
-            }}
-          >
-            <Box
-              component="img"
-              src={HERITAGE_BUILDING_RIGHT_IMG}
-              alt="Stanley Clock Tower Heritage Building"
-              sx={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-              }}
-            />
-
-            {/* Dark Purple Overlay */}
-            <Box
-              sx={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                backgroundColor: 'rgba(35, 12, 55, 0.72)',
-              }}
-            />
-
-            {/* View Full Gallery Pill Button at Top Right */}
-            <Box sx={{ position: 'relative', zIndex: 2 }}>
-              <Button
-                variant="outlined"
-                endIcon={<ArrowForwardIcon sx={{ fontSize: '0.75rem !important' }} />}
-                sx={{
-                  borderColor: 'rgba(255, 255, 255, 0.6)',
-                  color: '#FFFFFF',
-                  py: 0.5,
-                  px: 1.6,
-                  fontSize: '0.625rem',
-                  fontWeight: 700,
-                  borderRadius: '20px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.12)',
-                  backdropFilter: 'blur(6px)',
-                  '&:hover': {
-                    backgroundColor: '#FFFFFF',
-                    color: '#3D1856',
-                    borderColor: '#FFFFFF',
-                  },
-                }}
-              >
-                VIEW FULL GALLERY
-              </Button>
             </Box>
           </Box>
         </Box>

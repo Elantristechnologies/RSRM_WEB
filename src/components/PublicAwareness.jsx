@@ -81,7 +81,7 @@ const PublicAwareness = () => {
             sx={{
               borderRadius: '24px',
               backgroundColor: '#FFFFFF',
-              border: '1.5px solid rgba(0, 163, 218, 0.3)',
+              border: '1.5px solid rgba(192, 41, 143, 0.2)',
               boxShadow: '0 8px 24px rgba(61, 24, 86, 0.04)',
               p: { xs: 3, sm: 4 },
               display: 'flex',
@@ -120,19 +120,19 @@ const PublicAwareness = () => {
                 <Chip
                   label="Govt RSRM Amma Unavagam"
                   sx={{
-                    backgroundColor: '#E0F7FA',
-                    color: '#00838F',
+                    backgroundColor: '#FDF0F7',
+                    color: '#ED018F',
                     fontWeight: 800,
                     fontSize: '0.85rem',
                     px: 1.5,
                     py: 0.5,
                     borderRadius: '20px',
-                    border: '1px solid #80DEEA',
+                    border: '1px solid rgba(237, 1, 143, 0.25)',
                   }}
                 />
               </Box>
 
-              <Divider sx={{ mb: 3, borderColor: 'rgba(0, 163, 218, 0.15)' }} />
+              <Divider sx={{ mb: 3, borderColor: 'rgba(192, 41, 143, 0.15)' }} />
 
               {/* Meal Menu Sections */}
               <Stack spacing={3}>
@@ -185,7 +185,7 @@ const PublicAwareness = () => {
                       gap: 1,
                     }}
                   >
-                    <FastfoodIcon sx={{ color: '#0288D1', fontSize: 20 }} />
+                    <FastfoodIcon sx={{ color: '#ED018F', fontSize: 20 }} />
                     Lunch
                   </Typography>
                   <Stack spacing={1.2} sx={{ pl: 1 }}>
@@ -242,7 +242,7 @@ const PublicAwareness = () => {
             sx={{
               borderRadius: '24px',
               backgroundColor: '#FFFFFF',
-              border: '1.5px solid rgba(0, 163, 218, 0.3)',
+              border: '1.5px solid rgba(192, 41, 143, 0.2)',
               boxShadow: '0 8px 24px rgba(61, 24, 86, 0.04)',
               p: { xs: 3, sm: 4 },
               display: 'flex',
@@ -281,41 +281,47 @@ const PublicAwareness = () => {
                 <Chip
                   label="Infrastructure Enhancement Projects"
                   sx={{
-                    backgroundColor: '#FFF3E0',
-                    color: '#E65100',
+                    backgroundColor: '#FDF0F7',
+                    color: '#ED018F',
                     fontWeight: 800,
                     fontSize: '0.85rem',
                     px: 1.5,
                     py: 0.5,
                     borderRadius: '20px',
-                    border: '1px solid #FFCC80',
+                    border: '1px solid rgba(237, 1, 143, 0.25)',
                   }}
                 />
               </Box>
 
-              <Divider sx={{ mb: 3.5, borderColor: 'rgba(0, 163, 218, 0.15)' }} />
+              <Divider sx={{ mb: 3.5, borderColor: 'rgba(192, 41, 143, 0.15)' }} />
 
-              {/* Construction Projects Bullet Items */}
-              <Stack spacing={3} sx={{ flexGrow: 1 }}>
+              {/* Construction Projects Bullet Items - 2 Side-by-Side Boxes */}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+                  gap: 2,
+                  flexGrow: 1,
+                }}
+              >
                 <Box
                   sx={{
                     p: 2.5,
                     borderRadius: '16px',
                     backgroundColor: '#FAFAFC',
-                    border: '1px solid rgba(61, 24, 86, 0.08)',
+                    border: '1.5px solid rgba(192, 41, 143, 0.2)',
                     display: 'flex',
                     alignItems: 'flex-start',
-                    gap: 2,
+                    gap: 1.5,
                   }}
                 >
-                  <ConstructionIcon sx={{ color: '#C0298F', fontSize: 28, mt: 0.2, flexShrink: 0 }} />
                   <Typography
                     variant="h6"
                     sx={{
                       fontWeight: 700,
-                      fontSize: { xs: '0.95rem', sm: '1.05rem' },
+                      fontSize: { xs: '0.9rem', sm: '0.98rem' },
                       color: '#1F2A44',
-                      lineHeight: 1.5,
+                      lineHeight: 1.45,
                     }}
                   >
                     Repair and Renovation of Civil and Electrical Works in the Old Building
@@ -327,26 +333,25 @@ const PublicAwareness = () => {
                     p: 2.5,
                     borderRadius: '16px',
                     backgroundColor: '#FAFAFC',
-                    border: '1px solid rgba(61, 24, 86, 0.08)',
+                    border: '1.5px solid rgba(192, 41, 143, 0.2)',
                     display: 'flex',
                     alignItems: 'flex-start',
-                    gap: 2,
+                    gap: 1.5,
                   }}
                 >
-                  <EngineeringIcon sx={{ color: '#ED018F', fontSize: 28, mt: 0.2, flexShrink: 0 }} />
                   <Typography
                     variant="h6"
                     sx={{
                       fontWeight: 700,
-                      fontSize: { xs: '0.95rem', sm: '1.05rem' },
+                      fontSize: { xs: '0.9rem', sm: '0.98rem' },
                       color: '#1F2A44',
-                      lineHeight: 1.5,
+                      lineHeight: 1.45,
                     }}
                   >
                     Vada Chennai Valarchi Thittam – Block A and Block B
                   </Typography>
                 </Box>
-              </Stack>
+              </Box>
             </CardContent>
           </Card>
         </Box>
