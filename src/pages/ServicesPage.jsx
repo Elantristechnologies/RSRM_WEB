@@ -328,7 +328,7 @@ const ServicesPage = () => {
                                 textShadow: '0 1px 2px rgba(255,255,255,0.2)',
                             }}
                         >
-                            SPECIALITIES PROVIDED SERVICES
+                            SPECIALITIES  & FACILITIES PROVIDED
                         </Typography>
 
                         {/* Breadcrumbs */}

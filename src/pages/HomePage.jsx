@@ -1,21 +1,6 @@
 import React from 'react';
 import { Box } from '@mui/material';
 
-// =================================================================================
-// HOME PAGE COMPONENT MAP & SECTION GUIDE:
-// =================================================================================
-// 1. <Navbar />                 --> Top Header & Navigation Links (src/components/Navbar.jsx)
-// 2. <Hero />                   --> Hero Banner, Main Title, Tagline & Stats Bar (src/components/Hero.jsx)
-// 3. <AboutDepartment />        --> Department History & Founder Portrait (src/components/AboutDepartment.jsx)
-// 4. <LogoVideoSection />        --> Combined Logo Badge (Left) & YouTube Overview Video (Right) (src/components/LogoVideoSection.jsx)
-// 5. <EvolutionTimeline />      --> Chronology of Milestones (1880 - 2026) (src/components/EvolutionTimeline.jsx)
-// 6. <ClinicalServices />       --> 20 Clinical Care Cards, Floor Map & Govt Schemes (src/components/ClinicalServices.jsx)
-// 7. <FacultyCarousel />        --> Professors & Doctors Carousel + Popup Details (src/components/FacultyCarousel.jsx)
-// 8. <AcademicsResearchBanner />--> Academic Courses (MD, MS, DGO, DCH) & Research (src/components/AcademicsResearchBanner.jsx)
-// 9. <GalleryContact />        --> Photo Gallery Grid, Location Map & Emergency Contact (src/components/GalleryContact.jsx)
-// 10. <Footer />                --> Website Footer, Quick Links & Copyright (src/components/Footer.jsx)
-// =================================================================================
-
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import AboutDepartment from '../components/AboutDepartment';
@@ -24,36 +9,44 @@ import EvolutionTimeline from '../components/EvolutionTimeline';
 import ClinicalServices from '../components/ClinicalServices';
 import FacultyCarousel from '../components/FacultyCarousel';
 import AcademicsResearchBanner from '../components/AcademicsResearchBanner';
+import NewsAndEvents from '../components/NewsAndEvents';
+import PublicAwareness from '../components/PublicAwareness';
 import Footer from '../components/Footer';
 
 const HomePage = () => {
   return (
     <Box sx={{ width: '100%', overflowX: 'hidden', backgroundColor: '#FFFFFF' }}>
-      {/* SECTION 1: Top Navigation Bar */}
+      {/* 1. Top Fixed Navigation Bar */}
       <Navbar />
 
-      {/* SECTION 2: Hero Header & Banner */}
+      {/* 2. Hero Header & Hospital Background Banner */}
       <Hero />
 
-      {/* SECTION 3: About Department & Founder Profile */}
+      {/* 3. About Department & Founder Profile */}
       <AboutDepartment />
 
-      {/* SECTION 4: Combined Hospital Logo Badge (Left) & YouTube Video (Right) */}
+      {/* 4. Combined Logo Badge & YouTube Video */}
       <LogoVideoSection />
 
-      {/* SECTION 5: Chronology of Milestones Timeline (2026 - 1880) */}
+      {/* 5. Chronology of Milestones Timeline (1880 - 2026) */}
       <EvolutionTimeline />
 
-      {/* SECTION 7: Clinical Services, Interactive Floor Map & Govt Schemes */}
+      {/* 6. Clinical Services, Interactive Floor Map & Schemes */}
       <ClinicalServices />
 
-      {/* SECTION 8: Faculty & Professors Carousel with Popup Modal */}
+      {/* 7. Faculty & Doctors Carousel with Popup Details */}
       <FacultyCarousel />
 
-      {/* SECTION 9: Academic Programmes & Research Overview */}
+      {/* 8. Academic Programmes & Research Overview */}
       <AcademicsResearchBanner />
 
-      {/* SECTION 10: Website Footer (Includes Contact Details & Copyright) */}
+      {/* 9. News, Announcements & Hospital Upgrades */}
+      <NewsAndEvents />
+
+      {/* 10. Public Awareness & Amma Canteen Facilities */}
+      <PublicAwareness />
+
+      {/* 11. Website Footer, Location Map & Quick Links */}
       <Footer />
     </Box>
   );

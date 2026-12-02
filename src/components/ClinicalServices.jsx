@@ -279,11 +279,6 @@ const govtSchemes = [
     desc: 'Provides pregnant women free, quality antenatal check-ups and specialist care on the 9th of every month.',
   },
   {
-    code: 'MTM',
-    fullTitle: 'MTM (Makkalai Thedi Maruthuvam)',
-    desc: 'Doorstep healthcare scheme ensuring continuous maternal and healthcare coverage across communities.',
-  },
-  {
     code: 'SUMAN',
     fullTitle: 'SUMAN (Surakshit Matritva Aashwasan)',
     desc: 'Assures zero-cost, dignified, respectful, and high-quality healthcare for mothers and newborns.',
@@ -292,6 +287,7 @@ const govtSchemes = [
     code: 'LaQshya',
     fullTitle: 'LaQshya (Labour Room Quality Improvement Initiative)',
     desc: 'A program designed to upgrade public health care facilities to ensure pregnant women receive respectful and high-quality care during delivery and in the immediate postpartum period.',
+    certification: 'Eligible healthcare facilities are assessed and recognized under the LaQshya quality certification framework based on defined quality standards.',
   },
 ];
 
@@ -415,7 +411,7 @@ const ClinicalServices = () => {
               letterSpacing: '0.03em',
             }}
           >
-            SPECIALITIES PROVIDED SERVICES
+            SPECIALITIES & FACILITIES PROVIDED
           </Typography>
 
           <Typography
@@ -825,6 +821,23 @@ const ClinicalServices = () => {
                     >
                       {scheme.desc}
                     </Typography>
+
+                    {scheme.certification && (
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          fontSize: { xs: '0.8rem', sm: '0.85rem' },
+                          color: '#4A4856',
+                          lineHeight: 1.5,
+                          mt: 1.2,
+                        }}
+                      >
+                        <Box component="span" sx={{ fontWeight: 700, color: '#1F2A44' }}>
+                          Certification:
+                        </Box>{' '}
+                        {scheme.certification}
+                      </Typography>
+                    )}
                   </Box>
                 </CardContent>
               </Card>

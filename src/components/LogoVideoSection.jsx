@@ -10,7 +10,7 @@ import { Box, Typography } from '@mui/material';
 // LOGO IMAGE PATH:
 const LOGO_IMG = '/RSRM Hospital Logo.png';
 
-const LogoVideoSection = ({ videoId = 'tZeR1AGk_Uk' }) => {
+const LogoVideoSection = ({ videoId = 'lnFpf2GJe7A' }) => {
   return (
     <Box
       id="logo-video-section"

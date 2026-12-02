@@ -7,7 +7,7 @@ import React from 'react';
 import { Box, Container, Typography } from '@mui/material';
 
 // TO CHANGE YOUTUBE VIDEO: Replace 'tZeR1AGk_Uk' with any YouTube video ID!
-const DepartmentVideo = ({ videoId = 'tZeR1AGk_Uk' }) => {
+const DepartmentVideo = ({ videoId = 'lnFpf2GJe7A' }) => {
   return (
     <Box
       id="overview-video"

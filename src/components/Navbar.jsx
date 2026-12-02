@@ -14,19 +14,13 @@ import {
   ListItemText,
   Divider,
   Container,
-  Paper,
-  InputBase,
-  ClickAwayListener,
-  Chip,
   useTheme,
   useMediaQuery,
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
-import SearchIcon from '@mui/icons-material/Search';
-import ClearIcon from '@mui/icons-material/Clear';
 import CrestLogo from './CrestLogo';
-
+import Sidebar from './Sidebar';
 // =================================================================================
 // NAVIGATION MENU ITEMS ARRAY:
 // =================================================================================
@@ -39,37 +33,21 @@ const navItems = [
   { label: 'CONTACT', href: '#contact', path: '/' },
 ];
 
-// =================================================================================
-// SEARCH INDEX DATASET FOR LIVE QUICK SEARCH:
-// =================================================================================
-const searchIndex = [
-  { title: 'Hospital Data Overview', category: 'Analytics & Data', path: '/hospital-data', section: '' },
-  { title: 'Department of OBG', category: 'Clinical Services', path: '/services', section: '#services' },
-  { title: 'Department of Paediatrics', category: 'Clinical Services', path: '/services', section: '#services' },
-  { title: 'Department of Anaesthesia', category: 'Clinical Services', path: '/services', section: '#services' },
-  { title: 'Department of Radiology', category: 'Clinical Services', path: '/services', section: '#services' },
-  { title: 'Central Lab', category: 'Clinical Services', path: '/services', section: '#services' },
-  { title: 'Blood Bank', category: 'Clinical Services', path: '/services', section: '#services' },
-  { title: 'Department Staff Strength', category: 'Staff Analytics', path: '/services', section: '#services' },
-  { title: 'Interactive Floor Map', category: 'Hospital Map', path: '/services', section: '#services' },
-  { title: 'Government Schemes & Benefits', category: 'Welfare', path: '/services', section: '#services' },
-  { title: 'Research & Publications', category: 'Academics', path: '/research', section: '' },
-  { title: 'News & Announcements', category: 'News & Events', path: '/news-events', section: '' },
-  { title: 'Construction Under Process', category: 'Infrastructure', path: '/news-events', section: '' },
-  { title: 'Amma Canteen Menu & Timings', category: 'Facilities', path: '/', section: '#public-awareness' },
-  { title: 'Hospital Address & Directions', category: 'Contact', path: '/', section: '#contact' },
-  { title: 'Call Us & Enquiries', category: 'Contact', path: '/', section: '#contact' },
-];
-
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('lg'));
   const navigate = useNavigate();
   const location = useLocation();
+  const [isLoggedIn, setIsLoggedIn] = useState(() => localStorage.getItem('isLoggedIn') === 'true');
+  const [userName, setUserName] = useState(() => localStorage.getItem('userName') || '');
 
+// Keep sync with localStorage whenever navigating
+useEffect(() => {
+  setIsLoggedIn(localStorage.getItem('isLoggedIn') === 'true');
+  setUserName(localStorage.getItem('userName') || '');
+}, [location.pathname]);
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
@@ -115,35 +93,6 @@ const Navbar = () => {
     }
   };
 
-  const handleSearchResultClick = (result) => {
-    setSearchOpen(false);
-    setSearchQuery('');
-    setMobileOpen(false);
-
-    if (result.path !== location.pathname) {
-      navigate(result.path);
-      if (result.section) {
-        setTimeout(() => {
-          const el = document.querySelector(result.section);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 150);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    } else if (result.section) {
-      const el = document.querySelector(result.section);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const filteredResults = searchQuery.trim()
-    ? searchIndex.filter(
-      (item) =>
-        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.category.toLowerCase().includes(searchQuery.toLowerCase())
-    )
-    : [];
-
   // Active state evaluation helper
   const checkIsActive = (item) => {
     if (location.pathname === '/services') {
@@ -182,20 +131,56 @@ const Navbar = () => {
     >
       <Container maxWidth={false} disableGutters sx={{ px: { xs: 2, sm: 3, md: 5, lg: 6 }, width: '100%' }}>
         <Toolbar disableGutters sx={{ minHeight: { xs: 64, md: 74 }, justifyContent: 'space-between' }}>
-
-          {/* HEADER TOP-LEFT: Brand Emblem Logo & Hospital Title */}
+                    {/* HEADER TOP-LEFT: Brand Emblem Logo & Hospital Title */}
           <Box
             sx={{
               display: 'flex',
               alignItems: 'center',
-              cursor: 'pointer',
-              gap: { xs: 1.2, sm: 1.8 },
+              gap: { xs: 1.0, sm: 1.5 },
             }}
-            onClick={() => handleNavClick({ label: 'HOME', href: '#home', path: '/' })}
           >
-            <CrestLogo size={46} />
+            {/* MORE / SIDEBAR MENU BUTTON (Placed right before the hospital emblem) */}
+            <IconButton
+              onClick={() => setSidebarOpen(true)}
+              title="More Options / Menu"
+              aria-label="open sidebar menu"
+              sx={{
+                color: '#3D1856',
+                backgroundColor: 'rgba(61, 24, 86, 0.05)',
+                borderRadius: '10px',
+                p: { xs: 0.7, sm: 0.9 },
+                transition: 'all 0.22s ease',
+                '&:hover': {
+                  backgroundColor: 'rgba(237, 1, 143, 0.1)',
+                  color: '#ED018F',
+                  transform: 'scale(1.05)',
+                },
+              }}
+            >
+              <MenuIcon sx={{ fontSize: { xs: 22, sm: 25 } }} />
+            </IconButton>
 
-            <Box>
+            {/* Hospital Emblem Logo */}
+            <Box
+              onClick={() => handleNavClick({ label: 'HOME', href: '#home', path: '/' })}
+              sx={{
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                transition: 'transform 0.2s ease',
+                '&:hover': {
+                  transform: 'scale(1.05)',
+                },
+              }}
+              title="Govt RSRM Lying-in Hospital"
+            >
+              <CrestLogo size={46} />
+            </Box>
+            {/* Hospital Title (Clicking returns to Home) */}
+            <Box
+              onClick={() => handleNavClick({ label: 'HOME', href: '#home', path: '/' })}
+              sx={{ cursor: 'pointer' }}
+            >
               <Typography
                 variant="subtitle2"
                 sx={{
@@ -264,134 +249,93 @@ const Navbar = () => {
                 </Button>
               );
             })}
+{isLoggedIn ? (
+  <Box sx={{ display: 'flex', alignItems: 'center', ml: 1, gap: 1 }}>
+    {/* Logged in badge */}
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 0.8,
+        backgroundColor: 'rgba(0, 200, 83, 0.1)',
+        border: '1px solid rgba(0, 200, 83, 0.35)',
+        px: 1.4,
+        py: 0.5,
+        borderRadius: '50px',
+      }}
+    >
+      <Box sx={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: '#00C853' }} />
+      <Typography sx={{ fontSize: '0.68rem', fontWeight: 800, color: '#1F2A44', letterSpacing: '0.04em' }}>
+        {userName ? userName.toUpperCase() : 'LOGGED IN'}
+      </Typography>
+    </Box>
 
-            {/* Desktop Navbar Interactive Search Input */}
-            <Box sx={{ position: 'relative', ml: 1 }}>
-              <Paper
-                elevation={0}
-                sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  width: { lg: 190, xl: 220 },
-                  px: 1.2,
-                  py: 0.4,
-                  borderRadius: '20px',
-                  backgroundColor: '#FAFAFC',
-                  border: '1.5px solid rgba(192, 41, 143, 0.25)',
-                  transition: 'all 0.25s ease',
-                  '&:focus-within': {
-                    borderColor: '#ED018F',
-                    boxShadow: '0 0 0 3px rgba(237, 1, 143, 0.12)',
-                    width: { lg: 230, xl: 260 },
-                    backgroundColor: '#FFFFFF',
-                  },
-                }}
-              >
-                <SearchIcon sx={{ color: '#ED018F', fontSize: 18, mr: 0.6 }} />
-                <InputBase
-                  placeholder="Search website..."
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setSearchOpen(true);
-                  }}
-                  onFocus={() => setSearchOpen(true)}
-                  sx={{
-                    fontSize: '0.775rem',
-                    fontWeight: 600,
-                    color: '#1F2A44',
-                    width: '100%',
-                    fontFamily: 'Inter, sans-serif',
-                  }}
-                />
-                {searchQuery && (
-                  <IconButton size="small" onClick={() => setSearchQuery('')} sx={{ p: 0.2 }}>
-                    <ClearIcon sx={{ fontSize: 15 }} />
-                  </IconButton>
-                )}
-              </Paper>
-
-              {/* Quick Search Live Results Dropdown */}
-              {searchOpen && searchQuery.trim() && (
-                <ClickAwayListener onClickAway={() => setSearchOpen(false)}>
-                  <Paper
-                    elevation={8}
-                    sx={{
-                      position: 'absolute',
-                      top: '115%',
-                      right: 0,
-                      width: 280,
-                      maxHeight: 340,
-                      overflowY: 'auto',
-                      borderRadius: '14px',
-                      backgroundColor: '#FFFFFF',
-                      border: '1.5px solid rgba(192, 41, 143, 0.2)',
-                      boxShadow: '0 12px 36px rgba(31, 26, 77, 0.15)',
-                      zIndex: 1300,
-                      p: 1,
-                    }}
-                  >
-                    {filteredResults.length > 0 ? (
-                      <List disablePadding>
-                        {filteredResults.map((result, idx) => (
-                          <ListItem
-                            key={idx}
-                            onClick={() => handleSearchResultClick(result)}
-                            sx={{
-                              py: 1,
-                              px: 1.5,
-                              borderRadius: '8px',
-                              cursor: 'pointer',
-                              display: 'flex',
-                              flexDirection: 'column',
-                              alignItems: 'flex-start',
-                              transition: 'all 0.15s ease',
-                              '&:hover': {
-                                backgroundColor: '#FDF0F7',
-                              },
-                            }}
-                          >
-                            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', mb: 0.3 }}>
-                              <Typography variant="body2" sx={{ fontWeight: 700, fontSize: '0.8rem', color: '#1F2A44' }}>
-                                {result.title}
-                              </Typography>
-                              <Chip
-                                label={result.category}
-                                size="small"
-                                sx={{
-                                  backgroundColor: '#FDF0F7',
-                                  color: '#ED018F',
-                                  fontWeight: 700,
-                                  fontSize: '0.625rem',
-                                  height: '18px',
-                                }}
-                              />
-                            </Box>
-                          </ListItem>
-                        ))}
-                      </List>
-                    ) : (
-                      <Box sx={{ p: 2, textAlign: 'center' }}>
-                        <Typography variant="body2" sx={{ color: '#888', fontSize: '0.8rem' }}>
-                          No results found for "{searchQuery}"
-                        </Typography>
-                      </Box>
-                    )}
-                  </Paper>
-                </ClickAwayListener>
-              )}
-            </Box>
+    {/* Log Out Button */}
+    <Button
+      onClick={() => {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        localStorage.removeItem('userName');
+        localStorage.removeItem('userDesignation');
+        setIsLoggedIn(false);
+        setUserName('');
+        navigate('/');
+        window.location.reload();
+      }}
+      variant="contained"
+      sx={{
+        backgroundColor: '#ED018F',
+        color: '#FFFFFF',
+        fontSize: '0.70rem',
+        fontWeight: 700,
+        borderRadius: '50px',
+        px: 2,
+        py: 0.7,
+        whiteSpace: 'nowrap',
+        textTransform: 'uppercase',
+        letterSpacing: '0.04em',
+        boxShadow: 'none',
+        '&:hover': {
+          backgroundColor: '#C0298F',
+          boxShadow: '0 4px 12px rgba(237, 1, 143, 0.3)',
+        },
+      }}
+    >
+      Log Out
+    </Button>
+  </Box>
+) : (
+  /* Normal Sign In Button */
+  <Button
+    onClick={() => navigate('/signin')}
+    variant="contained"
+    sx={{
+      backgroundColor: '#3D1856',
+      color: '#FFFFFF',
+      fontSize: '0.70rem',
+      fontWeight: 700,
+      borderRadius: '50px',
+      px: 2,
+      py: 0.7,
+      ml: 1,
+      whiteSpace: 'nowrap',
+      textTransform: 'uppercase',
+      letterSpacing: '0.04em',
+      boxShadow: 'none',
+      '&:hover': {
+        backgroundColor: '#ED018F',
+        boxShadow: '0 4px 12px rgba(237, 1, 143, 0.3)',
+      },
+    }}
+  >
+    Sign Up / Sign In
+  </Button>
+)}       
           </Box>
 
-          {/* HEADER MOBILE MENU: Hamburger & Search Icon */}
-          <Box sx={{ display: { xs: 'flex', lg: 'none' }, alignItems: 'center', gap: 0.5 }}>
-            <IconButton
-              aria-label="open search"
-              onClick={handleDrawerToggle}
-              sx={{ color: '#ED018F' }}
-            >
-              <SearchIcon fontSize="medium" />
-            </IconButton>
+          {/* HEADER MOBILE MENU: Hamburger Icon */}
+          <Box sx={{ display: { xs: 'flex', lg: 'none' }, alignItems: 'center' }}>
             <IconButton
               aria-label="open drawer"
               edge="start"
@@ -426,58 +370,54 @@ const Navbar = () => {
         </Box>
         <Divider />
 
-        {/* Mobile Search Bar inside Drawer */}
+        {/* Mobile Login / Logout Button */}
         <Box sx={{ p: 2 }}>
-          <Paper
-            elevation={0}
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              px: 1.5,
-              py: 0.5,
-              borderRadius: '12px',
-              backgroundColor: '#FAFAFC',
-              border: '1.5px solid rgba(192, 41, 143, 0.25)',
-            }}
-          >
-            <SearchIcon sx={{ color: '#ED018F', fontSize: 20, mr: 1 }} />
-            <InputBase
-              placeholder="Search website..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              sx={{ fontSize: '0.85rem', fontWeight: 600, color: '#1F2A44', width: '100%' }}
-            />
-            {searchQuery && (
-              <IconButton size="small" onClick={() => setSearchQuery('')}>
-                <ClearIcon sx={{ fontSize: 16 }} />
-              </IconButton>
-            )}
-          </Paper>
-
-          {/* Mobile Search Results */}
-          {searchQuery.trim() && (
-            <Box sx={{ mt: 1.5, maxHeight: 200, overflowY: 'auto' }}>
-              {filteredResults.map((result, idx) => (
-                <Box
-                  key={idx}
-                  onClick={() => handleSearchResultClick(result)}
-                  sx={{
-                    p: 1,
-                    mb: 0.5,
-                    borderRadius: '8px',
-                    backgroundColor: '#FDF0F7',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <Typography variant="body2" sx={{ fontWeight: 700, fontSize: '0.8rem', color: '#1F2A44' }}>
-                    {result.title}
-                  </Typography>
-                  <Typography variant="caption" sx={{ color: '#ED018F', fontWeight: 600 }}>
-                    {result.category}
-                  </Typography>
-                </Box>
-              ))}
-            </Box>
+          {isLoggedIn ? (
+            <Button
+              fullWidth
+              onClick={() => {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userDesignation');
+                setMobileOpen(false);
+                setIsLoggedIn(false);
+                setUserName('');
+                navigate('/');
+                window.location.reload();
+              }}
+              variant="contained"
+              sx={{
+                backgroundColor: '#ED018F',
+                color: '#FFFFFF',
+                fontWeight: 700,
+                borderRadius: '50px',
+                py: 1.2,
+                '&:hover': { backgroundColor: '#C0298F' },
+              }}
+            >
+              Log Out (Staff Logged In)
+            </Button>
+          ) : (
+            <Button
+              fullWidth
+              onClick={() => {
+                setMobileOpen(false);
+                navigate('/signin');
+              }}
+              variant="contained"
+              sx={{
+                backgroundColor: '#3D1856',
+                color: '#FFFFFF',
+                fontWeight: 700,
+                borderRadius: '50px',
+                py: 1.2,
+                '&:hover': { backgroundColor: '#ED018F' },
+              }}
+            >
+              Sign Up / Sign In
+            </Button>
           )}
         </Box>
 
@@ -505,8 +445,30 @@ const Navbar = () => {
             );
           })}
         </List>
+                <Box sx={{ p: 2 }}>
+          <Button
+            fullWidth
+            onClick={() => {
+              setMobileOpen(false);
+              navigate('/signin');
+            }}
+            variant="contained"
+            sx={{
+              backgroundColor: '#3D1856',
+              color: '#FFFFFF',
+              fontWeight: 700,
+              borderRadius: '50px',
+              py: 1.2,
+              '&:hover': { backgroundColor: '#ED018F' },
+            }}
+          >
+            Sign Up / Sign In
+          </Button>
+        </Box>
       </Drawer>
-    </AppBar>
+      {/* SIDEBAR DRAWER */}
+      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+    </AppBar >
   );
 };
 
